@@ -1,0 +1,26 @@
+# Images et données (elles sont sur le Drive)
+*.jpg
+*.jpeg
+*.png
+*.heic
+!rapport/*.png
+1_Images_brutes/
+2_Base_128/
+2_Base_nettoyee/
+planches/
+rapport_images.csv
+
+# Modèles entraînés (sur le Drive)
+*.keras
+*.h5
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Divers
+.DS_Store
