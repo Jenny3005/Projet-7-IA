@@ -11,6 +11,7 @@ Utilisation par P9 (une image OpenCV) :
 Test rapide :
     python pretraitement.py chemin/vers/2_Base_nettoyee
 """
+
 import sys
 from pathlib import Path
 
@@ -20,16 +21,27 @@ import tensorflow as tf
 from tensorflow.keras import layers
 
 TAILLE = (128, 128)
-CLASSES = ["appel", "aucun_geste", "coeur", "corne", "deux_pouces",
-           "main_ouverte", "ok", "poing", "pouce", "un_doigt", "v"]  # ordre alphabétique
+CLASSES = [
+    "appel",
+    "aucun_geste",
+    "coeur",
+    "corne",
+    "deux_pouces",
+    "main_ouverte",
+    "ok",
+    "poing",
+    "pouce",
+    "un_doigt",
+    "v",
+]  # ordre alphabétique
 BATCH = 32
 GRAINE = 42
 
 _couches = [
-    layers.RandomRotation(0.04, fill_mode="nearest"),           # environ ±15°
-    layers.RandomTranslation(0.1, 0.1, fill_mode="nearest"),    # décalage 10 %
-    layers.RandomZoom((-0.15, 0.15), fill_mode="nearest"),      # zoom 15 %
-    layers.RandomBrightness(0.2, value_range=(0.0, 1.0)),       # luminosité
+    layers.RandomRotation(0.04, fill_mode="nearest"),  # environ ±15°
+    layers.RandomTranslation(0.1, 0.1, fill_mode="nearest"),  # décalage 10 %
+    layers.RandomZoom((-0.15, 0.15), fill_mode="nearest"),  # zoom 15 %
+    layers.RandomBrightness(0.2, value_range=(0.0, 1.0)),  # luminosité
 ]
 # pas de retournement horizontal
 augmentation = tf.keras.Sequential(_couches, name="augmentation")
@@ -91,7 +103,7 @@ def pretraiter_image(image_bgr):
     h, l = image_bgr.shape[:2]
     c = min(h, l)
     y, x = (h - c) // 2, (l - c) // 2
-    carre = image_bgr[y:y + c, x:x + c]
+    carre = image_bgr[y : y + c, x : x + c]
     rgb = cv2.cvtColor(carre, cv2.COLOR_BGR2RGB)
     rgb = cv2.resize(rgb, TAILLE, interpolation=cv2.INTER_AREA)
     return np.expand_dims(rgb.astype(np.float32) / 255.0, axis=0)
