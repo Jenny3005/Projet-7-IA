@@ -1,4 +1,3 @@
-
 import csv
 import os
 import time
@@ -10,12 +9,20 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 # Modifiez les noms des gestes ici
-GESTES = {"1": "main_ouverte", "2": "poing", "3": "pouce_leve", "4": "victoire", "5": "ok"}
+GESTES = {
+    "1": "main_ouverte",
+    "2": "poing",
+    "3": "pouce_leve",
+    "4": "victoire",
+    "5": "ok",
+}
 FICHIER = "gestes.csv"
 INTERVALLE = 0.1  # secondes entre deux échantillons
 MODELE = "hand_landmarker.task"
-URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
-       "hand_landmarker/float16/1/hand_landmarker.task")
+URL = (
+    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
+    "hand_landmarker/float16/1/hand_landmarker.task"
+)
 
 
 def normaliser(points, largeur, hauteur):
@@ -34,7 +41,8 @@ def main():
         urllib.request.urlretrieve(URL, MODELE)
 
     options = vision.HandLandmarkerOptions(
-        base_options=python.BaseOptions(model_asset_path=MODELE), num_hands=1)
+        base_options=python.BaseOptions(model_asset_path=MODELE), num_hands=1
+    )
 
     nouveau = not os.path.exists(FICHIER)
     session = int(time.time())
@@ -42,8 +50,9 @@ def main():
     geste, dernier = None, 0.0
 
     camera = cv2.VideoCapture(0)
-    with vision.HandLandmarker.create_from_options(options) as detecteur, \
-            open(FICHIER, "a", newline="", encoding="utf-8") as f:
+    with vision.HandLandmarker.create_from_options(options) as detecteur, open(
+        FICHIER, "a", newline="", encoding="utf-8"
+    ) as f:
         ecrivain = csv.writer(f)
         if nouveau:
             colonnes = [f"{axe}{i}" for i in range(21) for axe in "xyz"]
@@ -57,7 +66,9 @@ def main():
             image = cv2.flip(image, 1)
             h, l = image.shape[:2]
             rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-            resultat = detecteur.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
+            resultat = detecteur.detect(
+                mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+            )
 
             if resultat.hand_landmarks:
                 points = resultat.hand_landmarks[0]
@@ -65,12 +76,16 @@ def main():
                     cv2.circle(image, (int(p.x * l), int(p.y * h)), 4, (0, 255, 0), -1)
                 if geste and time.time() - dernier >= INTERVALLE:
                     main_detectee = resultat.handedness[0][0].category_name
-                    ecrivain.writerow([geste, session, main_detectee] + normaliser(points, l, h))
+                    ecrivain.writerow(
+                        [geste, session, main_detectee] + normaliser(points, l, h)
+                    )
                     compteurs[geste] += 1
                     dernier = time.time()
 
             texte = f"{geste}: {compteurs[geste]}" if geste else "Pause (touches 1-5)"
-            cv2.putText(image, texte, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
+            cv2.putText(
+                image, texte, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2
+            )
             cv2.imshow("Collecte", image)
 
             touche = chr(cv2.waitKey(1) & 0xFF)
