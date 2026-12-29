@@ -1,6 +1,6 @@
 """HandVision AI : conception et entraînement du CNN.
 Usage : python train.py /chemin/vers/Base_nettoyee [mobilenet]
-Attendu : Base_nettoyee/{entrainement,validation,test}/<geste>/*.jpg
+Attendu : Base_nettoyee/{train,val,test}/<geste>/*.jpg
 """
 import sys, json
 from pathlib import Path
@@ -14,8 +14,8 @@ from sklearn.metrics import classification_report, ConfusionMatrixDisplay
 TAILLE, LOT = (128, 128), 32
 SOURCE = Path(sys.argv[1])
 MODE = "mobilenet" if "mobilenet" in sys.argv[2:] else "cnn"
-LOCAL = Path("base_128_carre")
-SPLITS = ("entrainement", "validation", "test")
+LOCAL = Path("base_128_v2")
+SPLITS = ("train", "val", "test")
 tf.keras.utils.set_random_seed(42)
 
 # 1. Copie réduite en 128x128 (les photos brutes sont trop lourdes à relire)
@@ -46,9 +46,9 @@ def charger(split, classes=None, melanger=False):
         LOCAL / split, image_size=TAILLE, batch_size=LOT,
         label_mode="int", class_names=classes, shuffle=melanger)
 
-train = charger("entrainement", melanger=True)
+train = charger("train", melanger=True)
 classes = train.class_names
-val, test = charger("validation", classes), charger("test", classes)
+val, test = charger("val", classes), charger("test", classes)
 
 # 2. Modèle (pas de miroir horizontal : le sens de certains gestes compte)
 entree = layers.Input(shape=TAILLE + (3,))
@@ -78,7 +78,7 @@ modele.compile(optimizer=tf.keras.optimizers.Adam(1e-3),
 modele.summary()
 
 # 3. Entraînement
-fichier = "cnn_v1.keras" if MODE == "cnn" else "mobilenet_v1.keras"
+fichier = "cnn_v2.keras" if MODE == "cnn" else "mobilenet_v2.keras"
 h = modele.fit(train, validation_data=val, epochs=150, callbacks=[
     callbacks.EarlyStopping(patience=25, start_from_epoch=40,
                             restore_best_weights=True),
