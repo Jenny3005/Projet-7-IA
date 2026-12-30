@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 # ---------- Réglages ----------
-MODELE = "cnn_v1.keras"      # fichier du modèle, à mettre à côté de ce script
+MODELE = "cnn_v2.keras"      # fichier du modèle, à mettre à côté de ce script
 # Ordre alphabétique des dossiers, comme dans Keras (à confirmer avec train.class_names)
 CLASSES = ["appel", "aucun_geste", "coeur", "corne", "deux_pouces",
            "main_ouverte", "ok", "poing", "pouce", "un_doigt", "v"]

@@ -11,7 +11,7 @@ from PIL import Image, ImageTk
 from tensorflow import keras
 
 DOSSIER = Path(__file__).parent
-MODELE_PATH = DOSSIER / "handvision_cnn.keras"
+MODELE_PATH = DOSSIER / "cnn_v2.keras"
 LABELS_PATH = DOSSIER / "labels.json"
 
 SEUIL_CONFIANCE = 0.70
