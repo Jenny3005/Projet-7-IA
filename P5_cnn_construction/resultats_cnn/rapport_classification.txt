@@ -1,0 +1,17 @@
+              precision    recall  f1-score   support
+
+       appel       0.44      0.38      0.41        21
+ aucun_geste       0.44      0.74      0.55        19
+       coeur       0.62      0.72      0.67        18
+       corne       0.50      0.26      0.34        19
+ deux_pouces       0.87      0.68      0.76        19
+main_ouverte       0.56      0.39      0.46        23
+          ok       0.37      0.68      0.48        22
+       poing       0.83      0.68      0.75        22
+       pouce       0.61      0.50      0.55        22
+    un_doigt       0.44      0.30      0.36        23
+           v       0.56      0.64      0.60        22
+
+    accuracy                           0.54       230
+   macro avg       0.57      0.54      0.54       230
+weighted avg       0.56      0.54      0.54       230

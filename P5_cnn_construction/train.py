@@ -1,106 +1,224 @@
-"""HandVision AI : conception et entraînement du CNN.
-Usage : python train.py /chemin/vers/Base_nettoyee [mobilenet]
-Attendu : Base_nettoyee/{train,val,test}/<geste>/*.jpg
-"""
-import sys, json
+
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 import tensorflow as tf
-from PIL import Image, ImageOps
+
 from tensorflow.keras import layers, models, callbacks
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay
 
-TAILLE, LOT = (128, 128), 32
-SOURCE = Path(sys.argv[1])
-MODE = "mobilenet" if "mobilenet" in sys.argv[2:] else "cnn"
-LOCAL = Path("base_128_v2")
-SPLITS = ("train", "val", "test")
-tf.keras.utils.set_random_seed(42)
+# =====================================================
+# 1. CHEMINS DU PROJET
+# =====================================================
 
-# 1. Copie réduite en 128x128 (les photos brutes sont trop lourdes à relire)
-for split in SPLITS:
-    for dossier in sorted((SOURCE / split).iterdir()):
-        if not dossier.is_dir():
-            continue
-        cible = LOCAL / split / dossier.name
-        cible.mkdir(parents=True, exist_ok=True)
-        n = 0
-        for f in dossier.iterdir():
-            if f.suffix.lower() not in (".jpg", ".jpeg", ".png"):
-                continue
-            sortie = cible / (f.name + ".png")
-            if not sortie.exists():
-                try:
-                    img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
-                    # recadrage carré centré puis 128x128 (plan du groupe)
-                    ImageOps.fit(img, TAILLE).save(sortie)
-                except OSError:
-                    print("Image illisible :", f)
-                    continue
-            n += 1
-        print(f"{split:13s} {dossier.name:14s} {n} images")
+DOSSIER = Path(__file__).resolve().parent
+RACINE = DOSSIER.parent
 
-def charger(split, classes=None, melanger=False):
-    return tf.keras.utils.image_dataset_from_directory(
-        LOCAL / split, image_size=TAILLE, batch_size=LOT,
-        label_mode="int", class_names=classes, shuffle=melanger)
+DOSSIER_BASE = RACINE / "Base_nettoyee"
+DOSSIER_P4 = RACINE / "P4_pretraitement"
 
-train = charger("train", melanger=True)
-classes = train.class_names
-val, test = charger("val", classes), charger("test", classes)
+sys.path.insert(0, str(DOSSIER_P4))
+from pretraitement import charger_donnees, CLASSES
 
-# 2. Modèle (pas de miroir horizontal : le sens de certains gestes compte)
-entree = layers.Input(shape=TAILLE + (3,))
-x = layers.RandomRotation(0.08)(entree)
-x = layers.RandomZoom(0.2)(x)
-x = layers.RandomTranslation(0.15, 0.15)(x)
-x = layers.RandomBrightness(0.25)(x)
-x = layers.RandomContrast(0.25)(x)
-if MODE == "cnn":
-    x = layers.Rescaling(1 / 255)(x)
-    for filtres in (32, 64, 128, 256):
-        x = layers.Conv2D(filtres, 3, padding="same", use_bias=False)(x)
-        x = layers.BatchNormalization(momentum=0.9)(x)
-        x = layers.ReLU()(x)
-        x = layers.MaxPooling2D()(x)
-else:
-    x = layers.Rescaling(1 / 127.5, offset=-1)(x)
-    base = tf.keras.applications.MobileNetV2(
-        input_shape=TAILLE + (3,), include_top=False, weights="imagenet")
-    base.trainable = False
-    x = base(x, training=False)
+DOSSIER_RESULTATS = DOSSIER / "resultats_cnn"
+DOSSIER_RESULTATS.mkdir(exist_ok=True)
+
+FICHIER_MODELE = DOSSIER_RESULTATS / "cnn_v3.keras"
+FICHIER_LABELS = DOSSIER_RESULTATS / "labels.json"
+
+EPOCHS = 150
+GRAINE = 42
+
+tf.keras.utils.set_random_seed(GRAINE)
+
+# =====================================================
+# 2. CHARGEMENT DES DONNEES AVEC P4
+# =====================================================
+
+print("\nChargement de la nouvelle base nettoyée...")
+
+train, val, test = charger_donnees(DOSSIER_BASE)
+
+print("Base chargée avec succès !")
+print("Classes :", CLASSES)
+
+# =====================================================
+# 3. CONSTRUCTION DU CNN
+# =====================================================
+
+entree = layers.Input(shape=(128, 128, 3))
+
+x = entree
+
+for filtres in (32, 64, 128, 256):
+    x = layers.Conv2D(
+        filtres,
+        3,
+        padding="same",
+        use_bias=False
+    )(x)
+
+    x = layers.BatchNormalization()(x)
+    x = layers.ReLU()(x)
+    x = layers.MaxPooling2D()(x)
+
 x = layers.GlobalAveragePooling2D()(x)
 x = layers.Dropout(0.4)(x)
-modele = models.Model(entree, layers.Dense(len(classes), activation="softmax")(x))
-modele.compile(optimizer=tf.keras.optimizers.Adam(1e-3),
-               loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+
+sortie = layers.Dense(
+    len(CLASSES),
+    activation="softmax"
+)(x)
+
+modele = models.Model(entree, sortie, name="HandVision_CNN")
+
+modele.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+    loss="categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
 modele.summary()
 
-# 3. Entraînement
-fichier = "cnn_v2.keras" if MODE == "cnn" else "mobilenet_v2.keras"
-h = modele.fit(train, validation_data=val, epochs=150, callbacks=[
-    callbacks.EarlyStopping(patience=25, start_from_epoch=40,
-                            restore_best_weights=True),
-    callbacks.ReduceLROnPlateau(patience=12, factor=0.5),
-    callbacks.ModelCheckpoint(fichier, save_best_only=True)])
-modele.save(fichier)
-with open("labels.json", "w", encoding="utf-8") as f:
-    json.dump(classes, f, ensure_ascii=False)
+# =====================================================
+# 4. ENTRAINEMENT
+# =====================================================
 
-# 4. Courbes et évaluation sur le test
+arrets = [
+    callbacks.EarlyStopping(
+        monitor="val_loss",
+        patience=20,
+        restore_best_weights=True
+    ),
+
+    callbacks.ReduceLROnPlateau(
+        monitor="val_loss",
+        patience=8,
+        factor=0.5,
+        min_lr=0.00001
+    ),
+
+    callbacks.ModelCheckpoint(
+        str(FICHIER_MODELE),
+        monitor="val_loss",
+        save_best_only=True
+    )
+]
+
+print("\nDébut de l'entraînement du CNN...")
+
+historique = modele.fit(
+    train,
+    validation_data=val,
+    epochs=EPOCHS,
+    callbacks=arrets
+)
+
+modele.save(FICHIER_MODELE)
+
+print("\nModèle enregistré :", FICHIER_MODELE)
+
+# =====================================================
+# 5. ENREGISTREMENT DES LABELS
+# =====================================================
+
+with open(FICHIER_LABELS, "w", encoding="utf-8") as fichier:
+    json.dump(CLASSES, fichier, ensure_ascii=False, indent=4)
+
+print("Labels enregistrés :", FICHIER_LABELS)
+
+# =====================================================
+# 6. COURBES D'APPRENTISSAGE
+# =====================================================
+
 for cle in ("loss", "accuracy"):
-    plt.figure()
-    plt.plot(h.history[cle], label="entraînement")
-    plt.plot(h.history["val_" + cle], label="validation")
-    plt.title(cle); plt.xlabel("époque"); plt.legend()
-    plt.savefig(f"courbe_{cle}_{MODE}.png")
 
-vrai = np.concatenate([y.numpy() for _, y in test])
-pred = modele.predict(test).argmax(axis=1)
-ids = range(len(classes))
-print(classification_report(vrai, pred, labels=ids, target_names=classes, zero_division=0))
+    plt.figure(figsize=(8, 5))
+
+    plt.plot(historique.history[cle], label="Entraînement")
+    plt.plot(historique.history["val_" + cle], label="Validation")
+
+    plt.title("Évolution de " + cle)
+    plt.xlabel("Époques")
+    plt.ylabel(cle)
+    plt.legend()
+    plt.grid(True)
+
+    plt.savefig(
+        DOSSIER_RESULTATS / f"courbe_{cle}.png",
+        dpi=120,
+        bbox_inches="tight"
+    )
+
+    plt.close()
+
+# =====================================================
+# 7. EVALUATION SUR LES DONNEES DE TEST
+# =====================================================
+
+print("\nÉvaluation du modèle sur la base de test...")
+
+pertes, precision = modele.evaluate(test, verbose=1)
+
+print(f"\nPrécision finale sur le test : {precision * 100:.2f} %")
+print(f"Perte finale sur le test : {pertes:.4f}")
+
+# =====================================================
+# 8. RAPPORT ET MATRICE DE CONFUSION
+# =====================================================
+
+vrais = []
+predictions = []
+
+for images, labels in test:
+    probabilites = modele.predict(images, verbose=0)
+
+    vrais.extend(np.argmax(labels.numpy(), axis=1))
+    predictions.extend(np.argmax(probabilites, axis=1))
+
+print("\nRapport de classification :\n")
+
+rapport = classification_report(
+    vrais,
+    predictions,
+    labels=range(len(CLASSES)),
+    target_names=CLASSES,
+    zero_division=0
+)
+
+print(rapport)
+
+with open(
+    DOSSIER_RESULTATS / "rapport_classification.txt",
+    "w",
+    encoding="utf-8"
+) as fichier:
+    fichier.write(rapport)
+
 ConfusionMatrixDisplay.from_predictions(
-    vrai, pred, labels=ids, display_labels=classes, xticks_rotation=45)
+    vrais,
+    predictions,
+    labels=range(len(CLASSES)),
+    display_labels=CLASSES,
+    xticks_rotation=45
+)
+
+plt.title("Matrice de confusion - HandVision CNN")
 plt.tight_layout()
-plt.savefig(f"confusion_{MODE}.png")
+
+plt.savefig(
+    DOSSIER_RESULTATS / "matrice_confusion.png",
+    dpi=150
+)
+
+plt.close()
+
+print("\n======================================")
+print("ENTRAÎNEMENT TERMINÉ !")
+print("======================================")
+print("Modèle :", FICHIER_MODELE)
+print("Labels :", FICHIER_LABELS)
+print("Résultats :", DOSSIER_RESULTATS)
