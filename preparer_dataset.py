@@ -5,11 +5,11 @@ import shutil
 
 # Chemin des images brutes
 SOURCE = Path(
-    r"C:\Users\PC\Downloads\Projet 7 IA-20261229T142932Z-1-001\Projet 7 IA\Images_brutes"
+    r"C:\Users\PC\Downloads\Images_brutes-20261230T223546Z-1-001\Images_brutes"
 )
 
 # Dossier de destination : à adapter au dossier de ton projet
-DESTINATION = Path("dataset")
+DESTINATION = Path("Base_nettoyee")
 
 CLASSES = [
     "appel",
@@ -51,7 +51,7 @@ def preparer_dataset():
         return
 
     if DESTINATION.exists():
-        print("Le dossier dataset existe déjà.")
+        print("Le dossier Base_nettoyee existe déjà.")
         print("Renomme-le ou sauvegarde-le avant de continuer.")
         return
 

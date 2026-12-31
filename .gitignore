@@ -6,7 +6,8 @@
 !rapport/*.png
 1_Images_brutes/
 2_Base_128/
-2_Base_nettoyee/
+# Dataset d'images
+Base_nettoyee/
 planches/
 rapport_images.csv
 

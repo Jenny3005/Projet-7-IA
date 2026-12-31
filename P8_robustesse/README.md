@@ -4,7 +4,7 @@ Ce script mesure la précision de `cnn_v3` quand les images sont dégradées.
 
 ## Fichiers
 - `robustesse.py` : le code
-- `tableau_robustesse.csv` : les résultats (précision en %)
+- `tableau_robustesse.csv` : les résultats(précision en %)
 
 ## Fonctionnement du code
 1. `preparer` : recadre l’image en carré au centre et la réduit à 128 × 128.
