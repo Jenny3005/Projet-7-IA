@@ -1,0 +1,210 @@
+﻿chemin;classe_reelle;classe_predite;confiance_prediction;seconde_classe;confiance_seconde
+Base_nettoyee\test\appel\0_Jenny_WhatsApp Image 2026-12-30 at 08.02.45 (3).jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\10_Desnos_appel_P2_005.jpeg;appel;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\11_Desnos_IMG-20261226-WA0025.jpg;appel;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\12_Justin_IMG_20261230_125635_713.jpg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\13_Desnos_Snapchat-483980551.jpg;appel;v;1.00000;ok;0.00000
+Base_nettoyee\test\appel\14_Desnos_Snapchat-837634147 (1).jpg;appel;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\15_Jaurès_IMG_20261230_123313.jpg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\16_Jenny_oo.jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\17_Jenny_WhatsApp Image 2026-12-29 at 14.59.27 (1).jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\18_Jenny_WhatsApp Image 2026-12-30 at 08.02.42 (4).jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\19_Desnos_appel_P2_004.jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\1_Justin_IMG_20261230_111922_064.jpg;appel;v;0.99994;ok;0.00006
+Base_nettoyee\test\appel\20_Jaurès_appel_01.jpg;appel;ok;1.00000;corne;0.00000
+Base_nettoyee\test\appel\2_Desnos_Snapchat-800359810.jpg;appel;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\3_Jenny_WhatsApp Image 2026-12-30 at 08.02.42.jpeg;appel;v;1.00000;ok;0.00000
+Base_nettoyee\test\appel\4_Desnos_appel_P2_001.jpeg;appel;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\5_Jenny_WhatsApp Image 2026-12-30 at 08.02.44 (1).jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\6_Jenny_WhatsApp Image 2026-12-30 at 08.02.37.jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\7_Jaurès_appel_02.jpg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\8_Jenny_appel_03.jpeg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\appel\9_Desnos_Snapchat-781121454 (1).jpg;appel;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\0_Jaurès_IMG_20261230_122834.jpg;aucun_geste;ok;1.00000;corne;0.00000
+Base_nettoyee\test\aucun_geste\10_Justin_IMG_20261230_124325_896.jpg;aucun_geste;corne;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\11_Jenny_WhatsApp Image 2026-12-30 at 00.48.12.jpeg;aucun_geste;pouce;1.00000;v;0.00000
+Base_nettoyee\test\aucun_geste\12_Caleb_12.jpeg;aucun_geste;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\13_Justin_IMG_20261230_124731_533.jpg;aucun_geste;poing;0.98351;ok;0.01649
+Base_nettoyee\test\aucun_geste\14_Jenny_WhatsApp Image 2026-12-30 at 00.48.09 (2).jpeg;aucun_geste;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\15_Jaurès_IMG_20261230_122825.jpg;aucun_geste;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\16_Jenny_WhatsApp Image 2026-12-30 at 00.47.52.jpeg;aucun_geste;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\17_Jenny_WhatsApp Image 2026-12-29 at 14.53.15 (1).jpeg;aucun_geste;ok;1.00000;pouce;0.00000
+Base_nettoyee\test\aucun_geste\18_Jenny_WhatsApp Image 2026-12-30 at 00.48.10 (5).jpeg;aucun_geste;poing;0.96183;ok;0.03817
+Base_nettoyee\test\aucun_geste\1_Justin_IMG_20261230_124750_910.jpg;aucun_geste;un_doigt;1.00000;v;0.00000
+Base_nettoyee\test\aucun_geste\2_Jaurès_IMG_20261230_122848.jpg;aucun_geste;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\3_Jenny_WhatsApp Image 2026-12-30 at 00.48.11.jpeg;aucun_geste;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\4_Justin_IMG_20261230_124443_935.jpg;aucun_geste;un_doigt;0.99999;corne;0.00001
+Base_nettoyee\test\aucun_geste\5_Jaurès_IMG_20261230_122830.jpg;aucun_geste;v;1.00000;corne;0.00000
+Base_nettoyee\test\aucun_geste\6_Justin_IMG_20261230_124416_213.jpg;aucun_geste;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\7_Jenny_WhatsApp Image 2026-12-30 at 00.47.53.jpeg;aucun_geste;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\aucun_geste\8_Nevis_aucun_geste_01.jpeg;aucun_geste;ok;1.00000;corne;0.00000
+Base_nettoyee\test\aucun_geste\9_Desnos_Snapchat-202514198.jpg;aucun_geste;corne;1.00000;v;0.00000
+Base_nettoyee\test\coeur\0_Desnos_Snapchat-712277707 (2).jpg;coeur;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\10_Jaurès_IMG_20261230_115111.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\11_Justin_IMG_20261230_182932_451.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\12_Jaurès_IMG_20261230_115125.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\13_Desnos_coeur_P2_005.jpeg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\14_Desnos_Snapchat-1547604911 (1).jpg;coeur;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\15_Justin_IMG_20261222_132130_389.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\16_Justin_IMG_20261222_132144_707.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\17_Justin_IMG_20261230_113959_243~2.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\1_Jenny_heart.jpeg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\2_Desnos_Snapchat-254404024 (2).jpg;coeur;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\3_Jenny_WhatsApp Image 2026-12-29 at 15.07.16 (1).jpeg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\4_Jenny_WhatsApp Image 2026-12-30 at 00.49.35.jpeg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\5_Justin_IMG_20261230_183118_237.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\6_Desnos_Snapchat-744272129 (1).jpg;coeur;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\7_Jaurès_IMG_20261230_115034.jpg;coeur;un_doigt;1.00000;v;0.00000
+Base_nettoyee\test\coeur\8_Desnos_Snapchat-1547604911 (2).jpg;coeur;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\coeur\9_Justin_IMG_20261230_183045_587.jpg;coeur;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\0_Jaurès_IMG_20261230_122318.jpg;corne;ok;0.98579;corne;0.01341
+Base_nettoyee\test\corne\10_Justin_IMG_20261222_132012_604.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\11_Justin_IMG_20261230_130137_734.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\12_Jenny_WhatsApp Image 2026-12-30 at 08.06.51.jpeg;corne;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\13_Jaurès_IMG_20261230_122329.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\14_Justin_IMG_20261230_112405_266.jpg;corne;v;1.00000;ok;0.00000
+Base_nettoyee\test\corne\15_Jenny_WhatsApp Image 2026-12-30 at 08.06.48 (3).jpeg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\16_Justin_IMG_20261230_130153_643.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\17_Jenny_WhatsApp Image 2026-12-26 at 14.19.41.jpeg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\18_Desnos_Snapchat-2002227528.jpg;corne;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\1_Desnos_Snapchat-1679927522.jpg;corne;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\2_Desnos_Snapchat-1562003006 (1).jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\3_Justin_IMG_20261222_132020_400.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\4_Nevis_corne_02 (1).jpeg;corne;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\5_Jenny_WhatsApp Image 2026-12-30 at 08.06.48 (4).jpeg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\6_Justin_IMG_20261230_130142_965.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\7_Justin_IMG_20261222_132036_782.jpg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\corne\8_Caleb_6.jpeg;corne;ok;0.80166;corne;0.19834
+Base_nettoyee\test\corne\9_Jenny_WhatsApp Image 2026-12-30 at 08.06.48 (1).jpeg;corne;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\0_Justin_IMG_20261230_182812_424.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\10_Nevis_deux_pouces_03.jpeg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\11_Jaurès_IMG_20261230_114855.jpg;deux_pouces;ok;0.99965;un_doigt;0.00035
+Base_nettoyee\test\deux_pouces\12_Justin_IMG_20261230_182616_633.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\13_Justin_IMG_20261230_182530_768.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\14_Jaurès_IMG_20261230_114908.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\15_Jenny_deux_pouces_03.jpeg;deux_pouces;un_doigt;1.00000;v;0.00000
+Base_nettoyee\test\deux_pouces\16_Jenny_WhatsApp Image 2026-12-30 at 00.48.52 (3).jpeg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\17_Desnos_Snapchat-1523990620 (2).jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\18_Desnos_deux_pouces_P2_002.jpeg;deux_pouces;un_doigt;1.00000;v;0.00000
+Base_nettoyee\test\deux_pouces\1_Justin_IMG_20261230_114508_901.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\2_Desnos_deux_pouces_P2_003.jpeg;deux_pouces;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\3_Jaurès_IMG_20261230_114835.jpg;deux_pouces;un_doigt;1.00000;ok;0.00000
+Base_nettoyee\test\deux_pouces\4_Desnos_Snapchat-848349633 (1).jpg;deux_pouces;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\5_Jenny_WhatsApp Image 2026-12-30 at 00.48.51.jpeg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\6_Jaurès_IMG_20261230_114919.jpg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\7_Desnos_Snapchat-1976193730 (1).jpg;deux_pouces;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\8_Jenny_WhatsApp Image 2026-12-30 at 00.48.44.jpeg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\deux_pouces\9_Jenny_WhatsApp Image 2026-12-30 at 00.48.52 (4).jpeg;deux_pouces;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\0_Jaurès_IMG_20261230_112253.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\10_Jenny_WhatsApp Image 2026-12-30 at 08.09.46.jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\11_Jenny_WhatsApp Image 2026-12-29 at 14.46.10 (3).jpeg;main_ouverte;un_doigt;1.00000;v;0.00000
+Base_nettoyee\test\main_ouverte\12_Jenny_WhatsApp Image 2026-12-29 at 14.46.10.jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\13_Nevis_main_ouverte_02.jpeg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\14_Onesimes_WhatsApp Image 2026-12-30 at 12.00.22.jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\15_Jaurès_IMG_20261230_112248.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\16_Nevis_main_ouverte_02 (1).jpeg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\17_Justin_IMG_20261230_130824_918.jpg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\18_Onesimes_WhatsApp Image 2026-12-30 at 12.00.26 (1).jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\19_Nevis_main_ouverte_01.jpeg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\1_Jaurès_IMG_20261230_112236.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\20_Jenny_WhatsApp Image 2026-12-30 at 08.09.49 (2).jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\21_Onesimes_WhatsApp Image 2026-12-30 at 12.00.28 (1).jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\22_Onesimes_MAIN2.jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\2_Jaurès_IMG_20261230_112227.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\3_Jaurès_IMG_20261230_112240.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\4_Justin_IMG_20261230_110501_742.jpg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\5_Desnos_Snapchat-347005552.jpg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\6_Nevis_main_ouverte_01 (1).jpeg;main_ouverte;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\7_Onesimes_WhatsApp Image 2026-12-30 at 12.00.27 (2).jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\8_Jenny_WhatsApp Image 2026-12-29 at 14.46.09.jpeg;main_ouverte;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\main_ouverte\9_Onesimes_WhatsApp Image 2026-12-30 at 12.00.23 (3).jpeg;main_ouverte;v;1.00000;ok;0.00000
+Base_nettoyee\test\ok\10_Desnos_Snapchat-1408329223 (2).jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\12_Justin_IMG_20261230_131241_064.jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\14_Justin_IMG_20261230_111430_179.jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\16_Desnos_Snapchat-1727023908 (2).jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\17_Justin_IMG_20261230_111812_451.jpg;ok;v;1.00000;corne;0.00000
+Base_nettoyee\test\ok\18_Nevis_ok_01.jpeg;ok;v;1.00000;corne;0.00000
+Base_nettoyee\test\ok\19_Justin_IMG_20261230_111447_016.jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\1_Desnos_Snapchat-296295990.jpg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\ok\20_Desnos_ok_P2_004.jpeg;ok;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\0_Jaurès_IMG_20261230_110333.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\10_Onesimes_WhatsApp Image 2026-12-30 at 12.27.21.jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\11_Justin_IMG_20261230_131518_655.jpg;poing;v;1.00000;ok;0.00000
+Base_nettoyee\test\poing\12_Desnos_Snapchat-1953274268.jpg;poing;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\13_Jaurès_IMG_20261230_110330.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\14_Ricky_20261222_164434.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\15_Jenny_WhatsApp Image 2026-12-30 at 08.14.09 (1).jpeg;poing;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\16_Desnos_Snapchat-1570483610.jpg;poing;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\17_Jaurès_IMG_20261230_110426.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\18_Justin_IMG_20261230_110639_352.jpg;poing;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\19_Nevis_poing_02.jpeg;poing;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\20_Onesimes_WhatsApp Image 2026-12-30 at 12.27.20 (3).jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\21_Onesimes_WhatsApp Image 2026-12-30 at 12.27.20 (1).jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\2_Onesimes_WhatsApp Image 2026-12-30 at 12.27.23 (2).jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\3_Onesimes_WhatsApp Image 2026-12-30 at 12.27.20 (2).jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\4_Jenny_WhatsApp Image 2026-12-30 at 08.14.11 (2).jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\5_Justin_IMG_20261230_131521_049.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\6_Desnos_Snapchat-285456273.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\7_Jaurès_IMG_20261230_110345.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\8_Onesimes_WhatsApp Image 2026-12-30 at 12.27.25.jpeg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\poing\9_Desnos_Snapchat-2098393263.jpg;poing;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\0_Jenny_WhatsApp Image 2026-12-2.jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\10_Onesimes_WhatsApp Image 2026-12-30 at 12.32.08.jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\11_Caleb_23.jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\12_Onesimes_WhatsApp Image 2026-12-30 at 12.32.14 (2).jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\13_Justin_IMG_20261230_131923_117.jpg;pouce;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\14_Jaurès_IMG_20261230_105249.jpg;pouce;ok;0.99757;corne;0.00243
+Base_nettoyee\test\pouce\15_Justin_IMG_20261222_125318_830.jpg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\16_Jenny_WhatsApp Image 2026-12-30 at 00.51.29.jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\17_Jenny_WhatsApp Image 2026-12-30 at 00.51.38.jpeg;pouce;corne;0.92085;ok;0.07915
+Base_nettoyee\test\pouce\18_Desnos_Snapchat-687181847.jpg;pouce;v;1.00000;ok;0.00000
+Base_nettoyee\test\pouce\19_Onesimes_WhatsApp Image 2026-12-30 at 12.32.08 (1).jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\1_Ricky_20261222_164848.jpg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\20_Desnos_pouce_P2_005.jpeg;pouce;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\21_Ricky_20261222_164938.jpg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\2_Jenny_WhatsApp Image 2026-12-30 at 00.51.29 (3).jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\3_Justin_IMG_20261230_110348_865.jpg;pouce;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\4_Jenny_WhatsApp Image 2026-12-30 at 00.51.38 (3).jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\5_Jaurès_IMG_20261230_105326.jpg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\6_Jenny_WhatsApp Image 2026-12-30 at 00.51.30.jpeg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\7_Jaurès_IMG_20261230_111252.jpg;pouce;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\8_Desnos_Snapchat-1043393234.jpg;pouce;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\pouce\9_Justin_IMG_20261230_131939_244.jpg;pouce;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\0_Ricky_20261222_165339.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\10_Justin_IMG_20261230_112652_278.jpg;un_doigt;v;1.00000;corne;0.00000
+Base_nettoyee\test\un_doigt\11_Justin_IMG_20261230_112627_093.jpg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\12_Jenny_WhatsApp Image 2026-12-30 at 00.50.24 (2).jpeg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\13_Desnos_Snapchat-591795661.jpg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\14_Justin_IMG_20261222_125744_542.jpg;un_doigt;v;1.00000;corne;0.00000
+Base_nettoyee\test\un_doigt\15_Desnos_Snapchat-442024960.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\16_Desnos_Snapchat-273730490.jpg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\17_Jenny_WhatsApp Image 2026-12-30 at 00.50.24.jpeg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\18_Jaurès_IMG_20261230_104650.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\19_Onesimes_DOIGT1.jpeg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\1_Jenny_WhatsApp Image 2026-12-30 at 00.50.25.jpeg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\20_Ricky_20261222_165336.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\21_Desnos_un_doigt_P2_003.jpeg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\22_Nevis_un_doigt_02.jpeg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\2_Desnos_Snapchat-925226413.jpg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\3_Jaurès_IMG_20261230_104653.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\4_Jaurès_IMG_20261230_104652.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\5_Jaurès_IMG_20261230_104702.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\6_Justin_IMG_20261230_132223_186.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\7_Jenny_WhatsApp Image 2026-12-29 at 15.22.39.jpeg;un_doigt;corne;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\8_Jaurès_IMG_20261230_104633.jpg;un_doigt;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\un_doigt\9_Nevis_un_doigt_02 (1).jpeg;un_doigt;v;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\10_Jaurès_IMG_20261230_103837.jpg;v;un_doigt;1.00000;ok;0.00000
+Base_nettoyee\test\v\12_Justin_IMG_20261230_111119_684.jpg;v;ok;0.87176;un_doigt;0.12824
+Base_nettoyee\test\v\13_Onesimes_WhatsApp Image 2026-12-30 at 12.41.01 (1).jpeg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\14_Justin_IMG_20261230_133213_836.jpg;v;ok;0.99326;v;0.00674
+Base_nettoyee\test\v\15_Jaurès_IMG_20261230_103818.jpg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\16_Jenny_WhatsApp Image 2026-12-29 at 15.25.17.jpeg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\18_Jaurès_IMG_20261230_103754.jpg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\19_Onesimes_WhatsApp Image 2026-12-30 at 12.41.06.jpeg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\1_Jaurès_IMG_20261230_103825.jpg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\20_Jenny_WhatsApp Image 2026-12-30 at 08.16.41 (2).jpeg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\2_Jaurès_v_03.jpg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\3_Jenny_WhatsApp Image 2026-12-30 at 08.16.41 (3).jpeg;v;ok;1.00000;un_doigt;0.00000
+Base_nettoyee\test\v\4_Jenny_WhatsApp Image 2026-12-30 at 08.16.38 (2).jpeg;v;ok;1.00000;v;0.00000
+Base_nettoyee\test\v\7_Justin_IMG_20261222_131547_916.jpg;v;corne;0.99994;ok;0.00006
+Base_nettoyee\test\v\9_Onesimes_V3.jpeg;v;ok;0.77694;v;0.22306
