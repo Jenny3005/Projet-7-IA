@@ -1,41 +1,60 @@
 
 import json
 import time
+import sys
 from collections import Counter, deque
 from pathlib import Path
 
 import cv2
 import customtkinter as ctk
+import mediapipe as mp
 import numpy as np
 import tkinter as tk
+
 from PIL import Image, ImageTk
 from tensorflow import keras
 
-import mediapipe as mp
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision as mp_vision
+
+
+# ============================================================
+# CHEMINS
+# ============================================================
+
+DOSSIER = Path(__file__).resolve().parent
+
+MODELE_MAIN_PATH = (
+    DOSSIER.parent
+    / "P3_preparation_base"
+    / "hand_landmarker.task"
+)
+
+DOSSIER_P4 = DOSSIER.parent / "P4_pretraitement"
+sys.path.insert(0, str(DOSSIER_P4))
+
+from pretraitement import pretraiter_image
+
+DOSSIER_RESULTATS = (
+    DOSSIER.parent
+    / "P5_cnn_construction"
+    / "resultats_cnn"
+)
+
+MODELE_PATH = DOSSIER_RESULTATS / "cnn_v3.keras"
+LABELS_PATH = DOSSIER_RESULTATS / "labels.json"
 
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-DOSSIER = Path(__file__).parent
-
-MODELE_MAIN_PATH = (
-    DOSSIER.parent / "P3_preparation_base" / "hand_landmarker.task"
-)
-
-MODELE_PATH = DOSSIER / "cnn_v2.keras"
-LABELS_PATH = DOSSIER / "labels.json"
-
-SEUIL_CONFIANCE = 0.70
-NB_IMAGES_LISSAGE = 7
+SEUIL_CONFIANCE = 0.20
+NB_IMAGES_LISSAGE = 5
 TAILLE_IMAGE = (128, 128)
 INDEX_CAMERA = 0
 
 
-# Emoji, nom affiché, action associée
 GESTES = {
     "appel": ("🤙", "Appel", "Passer un appel"),
     "coeur": ("♥", "Cœur", "Exprimer son affection"),
@@ -50,7 +69,6 @@ GESTES = {
 }
 
 
-# Palette : mode clair / mode sombre
 BG = ("#F3F5FC", "#090D1B")
 PANEL = ("#FFFFFF", "#11182B")
 PANEL_2 = ("#E8ECF8", "#17213A")
@@ -145,6 +163,7 @@ class HandVisionApp(ctk.CTk):
         self.dernier_geste = None
         self.seuil = SEUIL_CONFIANCE
         self.confiance = 0.0
+        self.predictions_faibles = 0
 
         self.temps_precedent = time.time()
         self.dernier_affichage = None
@@ -166,7 +185,7 @@ class HandVisionApp(ctk.CTk):
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        # ---------------- SIDEBAR ----------------
+        # SIDEBAR
 
         side = ctk.CTkFrame(
             self,
@@ -236,7 +255,7 @@ class HandVisionApp(ctk.CTk):
 
         self.status_dot.pack(side="bottom", pady=12)
 
-        # ---------------- ZONE PRINCIPALE ----------------
+        # ZONE PRINCIPALE
 
         main = ctk.CTkFrame(
             self,
@@ -495,8 +514,6 @@ class HandVisionApp(ctk.CTk):
         page.grid_columnconfigure(1, weight=2)
         page.grid_rowconfigure(0, weight=1)
 
-        # Partie gauche
-
         left = ctk.CTkFrame(
             page,
             fg_color="transparent"
@@ -602,8 +619,6 @@ class HandVisionApp(ctk.CTk):
             sticky="nsew"
         )
 
-        # Résultat
-
         result = panel(right, HERO, 22)
         result.pack(fill="x", pady=(0, 12))
 
@@ -668,7 +683,7 @@ class HandVisionApp(ctk.CTk):
 
         self.lbl_seuil = label(
             settings,
-            f"Seuil de confiance : {self.seuil:.0%}",
+            f"Seuil minimum : {self.seuil:.0%}",
             12,
             bold=True
         )
@@ -681,9 +696,9 @@ class HandVisionApp(ctk.CTk):
 
         slider = ctk.CTkSlider(
             settings,
-            from_=0.30,
-            to=0.95,
-            number_of_steps=13,
+            from_=0.10,
+            to=0.80,
+            number_of_steps=14,
             progress_color=PURPLE,
             button_color=PURPLE,
             button_hover_color=PURPLE_HOVER,
@@ -866,13 +881,13 @@ class HandVisionApp(ctk.CTk):
                 )
 
             self.status_dot.configure(
-                text="●  Modèle prêt",
+                text="●  CNN chargé",
                 text_color=GREEN
             )
 
             print("CNN : modèle chargé avec succès.")
+            print("Classes :", self.classes)
 
-            # Chargement indépendant de MediaPipe
             self.charger_detecteur_main()
 
         except Exception as erreur:
@@ -910,11 +925,11 @@ class HandVisionApp(ctk.CTk):
 
                 num_hands=2,
 
-                min_hand_detection_confidence=0.5,
+                min_hand_detection_confidence=0.3,
 
-                min_hand_presence_confidence=0.5,
+                min_hand_presence_confidence=0.3,
 
-                min_tracking_confidence=0.5
+                min_tracking_confidence=0.3
             )
 
             self.detecteur_main = (
@@ -930,8 +945,7 @@ class HandVisionApp(ctk.CTk):
             print("Erreur MediaPipe :", erreur)
 
             print(
-                "La reconnaissance CNN pourra fonctionner "
-                "sans les points de la main."
+                "Le CNN continuera à fonctionner sans les points de la main."
             )
 
     # ========================================================
@@ -942,7 +956,6 @@ class HandVisionApp(ctk.CTk):
 
         hauteur, largeur = frame.shape[:2]
 
-        # OpenCV BGR vers RGB
         rgb = cv2.cvtColor(
             frame,
             cv2.COLOR_BGR2RGB
@@ -950,13 +963,11 @@ class HandVisionApp(ctk.CTk):
 
         rgb = np.ascontiguousarray(rgb)
 
-        # Création de l'image MediaPipe
         image_mp = mp.Image(
             image_format=mp.ImageFormat.SRGB,
             data=rgb
         )
 
-        # MediaPipe exige des timestamps croissants
         maintenant = time.monotonic_ns() // 1_000_000
 
         self.timestamp_mp = max(
@@ -969,20 +980,20 @@ class HandVisionApp(ctk.CTk):
             self.timestamp_mp
         )
 
-        # Aucune main détectée
         if not resultat.hand_landmarks:
-            return False
+            return None
 
         connexions = (
             mp_vision.HandLandmarksConnections.HAND_CONNECTIONS
         )
 
-        # Parcours des mains détectées
+        meilleure_zone = None
+        meilleure_surface = 0
+
         for main in resultat.hand_landmarks:
 
             points = []
 
-            # Récupération des 21 points
             for point in main:
 
                 px = int(point.x * largeur)
@@ -992,6 +1003,16 @@ class HandVisionApp(ctk.CTk):
                 py = max(0, min(py, hauteur - 1))
 
                 points.append((px, py))
+
+            xs = [point[0] for point in points]
+            ys = [point[1] for point in points]
+            x1, x2 = min(xs), max(xs)
+            y1, y2 = min(ys), max(ys)
+            surface = (x2 - x1) * (y2 - y1)
+
+            if surface > meilleure_surface:
+                meilleure_surface = surface
+                meilleure_zone = (x1, y1, x2, y2)
 
             # Dessin des connexions
             for connexion in connexions:
@@ -1008,7 +1029,7 @@ class HandVisionApp(ctk.CTk):
                     cv2.LINE_AA
                 )
 
-            # Dessin des points
+            # Dessin des 21 points
             for px, py in points:
 
                 cv2.circle(
@@ -1029,7 +1050,7 @@ class HandVisionApp(ctk.CTk):
                     cv2.LINE_AA
                 )
 
-        return True
+        return meilleure_zone
 
     # ========================================================
     # PRÉDICTION CNN
@@ -1037,30 +1058,13 @@ class HandVisionApp(ctk.CTk):
 
     def predire(self, zone):
 
-        # Redimensionnement en 128 × 128
-        image = cv2.resize(
-            zone,
-            TAILLE_IMAGE
-        )
+        # Même prétraitement que pendant l'entraînement
+        entree = pretraiter_image(zone)
 
-        # BGR vers RGB
-        rgb = cv2.cvtColor(
-            image,
-            cv2.COLOR_BGR2RGB
-        )
-
-        # IMPORTANT :
-        # Le CNN reçoit des pixels entre 0 et 255.
-        # La normalisation est déjà dans le modèle.
-        entree = np.expand_dims(
-            rgb.astype(np.float32),
-            axis=0
-        )
-
-        probas = self.modele(
+        probas = self.modele.predict(
             entree,
-            training=False
-        ).numpy()[0]
+            verbose=0
+        )[0]
 
         index = int(np.argmax(probas))
 
@@ -1076,42 +1080,45 @@ class HandVisionApp(ctk.CTk):
     def reinitialiser(self):
 
         self.historique.clear()
-
         self.geste_actuel = None
         self.dernier_geste = None
+        self.predictions_faibles = 0
 
     def traiter_prediction(self, classe, confiance):
 
-        self.confiance = confiance
-
-        # Classe neutre ou confiance insuffisante
-        if confiance < self.seuil or classe == "aucun_geste":
-
-            self.reinitialiser()
+        if confiance < self.seuil:
+            self.predictions_faibles += 1
+            if self.predictions_faibles >= 3:
+                self.reinitialiser()
+                self.confiance = 0.0
             return
 
-        self.historique.append(classe)
+        self.predictions_faibles = 0
+        self.historique.append((classe, confiance))
 
-        # Attendre suffisamment de prédictions
-        if len(self.historique) < self.historique.maxlen:
-
-            self.geste_actuel = None
+        if len(self.historique) < 3:
             return
 
-        # Vote majoritaire
         geste, nombre = Counter(
-            self.historique
+            classe_historique
+            for classe_historique, _ in self.historique
         ).most_common(1)[0]
 
-        if nombre < 4:
-
-            self.geste_actuel = None
-            self.dernier_geste = None
+        if nombre < 3:
             return
 
         self.geste_actuel = geste
+        self.confiance = float(np.mean([
+            confiance_historique
+            for classe_historique, confiance_historique
+            in self.historique
+            if classe_historique == geste
+        ]))
 
-        # Nouvelle action uniquement si le geste change
+        if geste == "aucun_geste":
+            self.dernier_geste = None
+            return
+
         if geste != self.dernier_geste:
 
             self.dernier_geste = geste
@@ -1139,7 +1146,7 @@ class HandVisionApp(ctk.CTk):
         self.seuil = float(valeur)
 
         self.lbl_seuil.configure(
-            text=f"Seuil de confiance : {self.seuil:.0%}"
+            text=f"Seuil minimum : {self.seuil:.0%}"
         )
 
         self.reinitialiser()
@@ -1182,10 +1189,13 @@ class HandVisionApp(ctk.CTk):
 
         self.compteur_images = 0
         self.images_fps = 0
+        self.timestamp_mp = 0
 
         self.temps_precedent = time.time()
 
         self.reinitialiser()
+        self.confiance = 0.0
+        self.dernier_affichage = None
 
         self.btn_camera.configure(
             text="■  Arrêter la caméra",
@@ -1260,22 +1270,20 @@ class HandVisionApp(ctk.CTk):
 
         self.compteur_images += 1
 
-        # IMPORTANT :
-        # On garde une copie intacte pour le CNN.
-        # MediaPipe dessinera sur l'autre image.
+        # Image originale conservée pour le CNN
         frame_original = frame.copy()
 
         # --------------------------------------------
-        # 1. DÉTECTION DE LA MAIN AVEC MEDIAPIPE
+        # 1. MEDIAPIPE : DÉTECTION ET POINTS
         # --------------------------------------------
 
-        main_detectee = True
+        zone_main = None
 
         if self.detecteur_main is not None:
 
             try:
 
-                main_detectee = self.dessiner_points_main(frame)
+                zone_main = self.dessiner_points_main(frame)
 
             except Exception as erreur:
 
@@ -1284,68 +1292,74 @@ class HandVisionApp(ctk.CTk):
                     erreur
                 )
 
-                # On désactive le détecteur en cas d'erreur.
-                # Le CNN pourra continuer à fonctionner.
                 try:
                     self.detecteur_main.close()
                 except Exception:
                     pass
 
                 self.detecteur_main = None
-                main_detectee = True
+
+                print(
+                    "MediaPipe désactivé. "
+                    "Le CNN continue indépendamment."
+                )
 
         # --------------------------------------------
-        # 2. RECONNAISSANCE DU GESTE AVEC LE CNN
+        # 2. CNN : même cadrage que les images d'entraînement
         # --------------------------------------------
 
-        if main_detectee:
+        if (
+            self.compteur_images % 2 == 0
+            and (zone_main is not None or self.detecteur_main is None)
+        ):
 
-            # Une prédiction toutes les deux images
-            if self.compteur_images % 2 == 0:
+            try:
+                hauteur_originale, largeur_originale = frame_original.shape[:2]
+                frame_miroir = cv2.flip(frame_original, 1)
+                cote_original = min(hauteur_originale, largeur_originale)
+                x_original = (largeur_originale - cote_original) // 2
+                y_original = (hauteur_originale - cote_original) // 2
+                zone = frame_miroir[
+                    y_original:y_original + cote_original,
+                    x_original:x_original + cote_original
+                ]
 
-                try:
+                classe, confiance = self.predire(zone)
 
-                    zone = frame_original[
-                        y:y + cote,
-                        x:x + cote
-                    ]
+                self.traiter_prediction(
+                    classe,
+                    confiance
+                )
 
-                    classe, confiance = self.predire(zone)
-
-                    self.traiter_prediction(
-                        classe,
-                        confiance
-                    )
-
-                except Exception as erreur:
+                if self.compteur_images % 30 == 0:
 
                     print(
-                        "Erreur de prédiction CNN :",
-                        erreur
+                        f"Prédiction : {classe} "
+                        f"({confiance:.1%}) | "
+                        f"Main détectée : {zone_main is not None}"
                     )
 
-        else:
+            except Exception as erreur:
 
-            # Pas de main visible
+                print(
+                    "Erreur de prédiction CNN :",
+                    erreur
+                )
+
+        elif self.compteur_images % 2 == 0:
+
             self.reinitialiser()
             self.confiance = 0.0
 
         # --------------------------------------------
         # 3. CADRE VISUEL
         # --------------------------------------------
-
-        couleur = (
-            (242, 215, 53)
-            if self.geste_actuel
-            else (255, 103, 128)
-        )
-
         cv2.rectangle(
             frame,
-            (x + 5, y + 5),
-            (x + cote - 5, y + cote - 5),
-            couleur,
-            3,
+            (x, y),
+            (x + cote - 1, y + cote - 1),
+            (242, 215, 53),
+            2,
             cv2.LINE_AA
         )
 
@@ -1353,8 +1367,6 @@ class HandVisionApp(ctk.CTk):
         # 4. AFFICHAGE DE LA WEBCAM
         # --------------------------------------------
 
-        # Le miroir concerne seulement l'affichage.
-        # Le CNN reçoit toujours l'image non inversée.
         image = Image.fromarray(
             cv2.cvtColor(
                 cv2.flip(frame, 1),
@@ -1407,7 +1419,6 @@ class HandVisionApp(ctk.CTk):
             self.images_fps = self.compteur_images
             self.temps_precedent = maintenant
 
-        # Prochaine image
         self.after(20, self.boucle_camera)
 
     # ========================================================
@@ -1416,11 +1427,18 @@ class HandVisionApp(ctk.CTk):
 
     def afficher_resultat(self):
 
-        if self.geste_actuel is None:
+        if self.geste_actuel == "aucun_geste":
 
             emoji = "⌖"
-            nom = "En attente"
-            action = "Aucun geste confirmé"
+            nom = "Aucun geste"
+            action = "Position neutre détectée"
+            confiance = round(self.confiance, 2)
+
+        elif self.geste_actuel is None:
+
+            emoji = "⌖"
+            nom = "Aucun geste"
+            action = "Présentez un geste devant la caméra"
             confiance = 0.0
 
         else:
@@ -1510,7 +1528,10 @@ class HandVisionApp(ctk.CTk):
             try:
                 self.detecteur_main.close()
             except Exception as erreur:
-                print("Erreur fermeture MediaPipe :", erreur)
+                print(
+                    "Erreur fermeture MediaPipe :",
+                    erreur
+                )
 
             self.detecteur_main = None
 
