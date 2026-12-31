@@ -1461,6 +1461,7 @@ class HandVisionApp(ctk.CTk):
                 ]
 
                 classe_cnn, confiance_cnn = self.predire(zone)
+                print(f"CNN seul : {classe_cnn} ({confiance_cnn:.0%})")
                 if (
                     classe_cnn == "aucun_geste"
                     or confiance_cnn < self.seuil
