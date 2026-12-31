@@ -36,7 +36,6 @@ def collecter(split):
         if not ok:
             print("Webcam inaccessible.")
             break
-        image = cv2.flip(image, 1)
         x, y, c = carre_central(image)
         if classe and time.time() >= suivant:
             petite = cv2.resize(image[y:y + c, x:x + c], TAILLE, interpolation=cv2.INTER_AREA)
@@ -44,7 +43,7 @@ def collecter(split):
             nombre += 1
             suivant = time.time() + INTERVALLE
 
-        vue = image.copy()
+        vue = cv2.flip(image.copy(), 1)
         cv2.rectangle(vue, (x, y), (x + c - 1, y + c - 1), (0, 255, 0), 2)
         texte = f"{split} / {classe}: {nombre}" if classe else f"{split} : pause"
         cv2.putText(vue, texte, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)

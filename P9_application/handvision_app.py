@@ -1315,11 +1315,10 @@ class HandVisionApp(ctk.CTk):
 
             try:
                 hauteur_originale, largeur_originale = frame_original.shape[:2]
-                frame_miroir = cv2.flip(frame_original, 1)
                 cote_original = min(hauteur_originale, largeur_originale)
                 x_original = (largeur_originale - cote_original) // 2
                 y_original = (hauteur_originale - cote_original) // 2
-                zone = frame_miroir[
+                zone = frame_original[
                     y_original:y_original + cote_original,
                     x_original:x_original + cote_original
                 ]
