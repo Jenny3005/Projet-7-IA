@@ -1,4 +1,4 @@
-"""Prépare 2_Base_nettoyee (compatible avec pretraitement.py).
+"""Prépare Base_nettoyee (compatible avec pretraitement.py).
 
 python preparer_base.py train     (puis val, test) : capture des images
 python preparer_base.py verifier  : écarte les images défectueuses et compte
@@ -14,7 +14,7 @@ import cv2
 CLASSES = ["appel", "aucun_geste", "coeur", "corne", "deux_pouces",
            "main_ouverte", "ok", "poing", "pouce", "un_doigt", "v"]
 SPLITS = ("train", "val", "test")
-RACINE = Path("2_Base_nettoyee")
+RACINE = Path("Base_nettoyee")
 REJETS = Path("rejets")
 TAILLE = (128, 128)
 CAMERA = 0  # numéro de la caméra DroidCam

@@ -49,7 +49,7 @@ LABELS_PATH = DOSSIER_RESULTATS / "labels.json"
 # CONFIGURATION
 # ============================================================
 
-SEUIL_CONFIANCE = 0.20
+SEUIL_CONFIANCE = 0.35
 NB_IMAGES_LISSAGE = 5
 TAILLE_IMAGE = (128, 128)
 INDEX_CAMERA = 0
