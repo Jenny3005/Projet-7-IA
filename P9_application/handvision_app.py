@@ -630,9 +630,10 @@ class HandVisionApp(ctk.CTk):
         label(
             info,
             "MediaPipe détecte la présence de la main et ses points "
-            "caractéristiques. Les poses nettes sont reconnues à partir "
-            "de la géométrie des doigts ; le CNN complète les cas ambigus. "
-            "Un seuil de confiance et un lissage stabilisent la prédiction.",
+            "caractéristiques. Le CNN entraîné sur la base classe le geste. "
+            "Si sa réponse est « aucun geste » ou sous le seuil, les règles "
+            "MediaPipe servent de repli pour les poses reconnues. "
+            "Un lissage stabilise la prédiction.",
             12,
             MUTED,
             wraplength=650,
@@ -1441,7 +1442,7 @@ class HandVisionApp(ctk.CTk):
                 )
 
         # --------------------------------------------
-        # 2. REPÉRAGE DU GESTE, puis CNN si la pose est ambiguë
+        # 2. CNN principal, avec MediaPipe en repli si sa réponse est faible
         # --------------------------------------------
 
         if (
@@ -1459,16 +1460,24 @@ class HandVisionApp(ctk.CTk):
                     x_original:x_original + cote_original
                 ]
 
-                prediction_geometrique = classer_geste_landmarks(
-                    mains_detectees,
-                    hauteur / largeur
-                )
-                if prediction_geometrique is None:
-                    classe, confiance = self.predire(zone)
-                    methode = "CNN"
+                classe_cnn, confiance_cnn = self.predire(zone)
+                if (
+                    classe_cnn == "aucun_geste"
+                    or confiance_cnn < self.seuil
+                ):
+                    prediction_geometrique = classer_geste_landmarks(
+                        mains_detectees,
+                        hauteur / largeur
+                    )
+                    if prediction_geometrique is None:
+                        classe, confiance = classe_cnn, confiance_cnn
+                        methode = "CNN"
+                    else:
+                        classe, confiance = prediction_geometrique
+                        methode = "MediaPipe"
                 else:
-                    classe, confiance = prediction_geometrique
-                    methode = "MediaPipe"
+                    classe, confiance = classe_cnn, confiance_cnn
+                    methode = "CNN"
 
                 self.traiter_prediction(
                     classe,

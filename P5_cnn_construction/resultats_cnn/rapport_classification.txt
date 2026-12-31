@@ -22,5 +22,5 @@ weighted avg       0.58      0.55      0.54       230
 
 Note sur l application temps reel :
 Le tableau ci-dessus mesure le CNN seul (cnn_v3.keras) : 54.78 % sur le jeu de test.
-L application utilise principalement des regles geometriques sur les points MediaPipe pour les poses reconnues ; le CNN sert de repli quand aucune regle ne correspond.
+Le CNN est le classifieur principal. Si sa prediction est aucun_geste ou sous le seuil de confiance, les regles geometriques MediaPipe servent de repli pour les poses reconnues.
 Le detecteur MediaPipe est pre-entraine et n a pas ete entraine sur Base_nettoyee.
