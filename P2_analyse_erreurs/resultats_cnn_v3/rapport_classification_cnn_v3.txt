@@ -1,0 +1,23 @@
+Modèle : Resultats\resultats_cnn\cnn_v3.keras
+Base de test : Base_nettoyee\test
+Nombre d'images : 230
+Accuracy : 0.0913 (9.13%)
+Erreurs : 209
+
+              precision    recall  f1-score   support
+
+       appel       0.00      0.00      0.00        21
+ aucun_geste       0.00      0.00      0.00        19
+       coeur       0.00      0.00      0.00        18
+       corne       0.00      0.00      0.00        19
+ deux_pouces       0.00      0.00      0.00        19
+main_ouverte       0.00      0.00      0.00        23
+          ok       0.09      0.59      0.16        22
+       poing       0.33      0.05      0.08        22
+       pouce       0.00      0.00      0.00        22
+    un_doigt       0.00      0.00      0.00        23
+           v       0.10      0.32      0.15        22
+
+    accuracy                           0.09       230
+   macro avg       0.05      0.09      0.04       230
+weighted avg       0.05      0.09      0.04       230
