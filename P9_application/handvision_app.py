@@ -629,11 +629,11 @@ class HandVisionApp(ctk.CTk):
 
         label(
             info,
-            "MediaPipe détecte la présence de la main et ses points "
-            "caractéristiques. Le CNN entraîné sur la base classe le geste. "
-            "Si sa réponse est « aucun geste » ou sous le seuil, les règles "
-            "MediaPipe servent de repli pour les poses reconnues. "
-            "Un lissage stabilise la prédiction.",
+            "Le CNN, entraîné sur notre base d’images, essaie d’abord de "
+            "reconnaître le geste. Si sa "
+            "confiance est sous le seuil, MediaPipe prend le relais pour "
+            "reconnaître certaines poses à partir des points de la main. "
+            "Le lissage stabilise le résultat.",
             12,
             MUTED,
             wraplength=650,
