@@ -1,17 +1,26 @@
+Modele evalue : cnn_v3.keras
+Jeu de test : Base_nettoyee/test (230 images)
+Precision globale : 54.78 %
+
               precision    recall  f1-score   support
 
-       appel       0.28      0.24      0.26        21
- aucun_geste       0.34      0.68      0.46        19
-       coeur       0.69      0.61      0.65        18
-       corne       0.50      0.21      0.30        19
- deux_pouces       0.67      0.53      0.59        19
-main_ouverte       0.53      0.74      0.62        23
-          ok       0.25      0.18      0.21        22
-       poing       0.56      0.64      0.60        22
-       pouce       0.65      0.50      0.56        22
-    un_doigt       0.45      0.43      0.44        23
-           v       0.43      0.45      0.44        22
+       appel       0.60      0.29      0.39        21
+ aucun_geste       0.59      0.68      0.63        19
+       coeur       0.65      0.72      0.68        18
+       corne       0.44      0.21      0.29        19
+ deux_pouces       0.74      0.74      0.74        19
+main_ouverte       0.52      0.65      0.58        23
+          ok       0.52      0.55      0.53        22
+       poing       0.86      0.55      0.67        22
+       pouce       0.62      0.36      0.46        22
+    un_doigt       0.44      0.61      0.51        23
+           v       0.38      0.68      0.49        22
 
-    accuracy                           0.47       230
-   macro avg       0.49      0.47      0.47       230
-weighted avg       0.48      0.47      0.46       230
+    accuracy                           0.55       230
+   macro avg       0.58      0.55      0.54       230
+weighted avg       0.58      0.55      0.54       230
+
+Note sur l application temps reel :
+Le tableau ci-dessus mesure le CNN seul (cnn_v3.keras) : 54.78 % sur le jeu de test.
+L application utilise principalement des regles geometriques sur les points MediaPipe pour les poses reconnues ; le CNN sert de repli quand aucune regle ne correspond.
+Le detecteur MediaPipe est pre-entraine et n a pas ete entraine sur Base_nettoyee.

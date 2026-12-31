@@ -1,5 +1,6 @@
 
 import json
+import math
 import time
 import sys
 from collections import Counter, deque
@@ -67,6 +68,140 @@ GESTES = {
     "un_doigt": ("☝", "Un doigt", "Pointer"),
     "v": ("✌", "V", "Faire le signe V"),
 }
+
+
+def _coordonnees_point(point, ratio_image):
+    return point.x, point.y * ratio_image, point.z
+
+
+def _distance_points(point_a, point_b, ratio_image):
+    coordonnees_a = _coordonnees_point(point_a, ratio_image)
+    coordonnees_b = _coordonnees_point(point_b, ratio_image)
+    return math.sqrt(sum(
+        (a - b) ** 2
+        for a, b in zip(coordonnees_a, coordonnees_b)
+    ))
+
+
+def _angle_points(point_a, point_b, point_c, ratio_image):
+    coordonnees_a = _coordonnees_point(point_a, ratio_image)
+    coordonnees_b = _coordonnees_point(point_b, ratio_image)
+    coordonnees_c = _coordonnees_point(point_c, ratio_image)
+    vecteur_a = tuple(a - b for a, b in zip(coordonnees_a, coordonnees_b))
+    vecteur_c = tuple(c - b for c, b in zip(coordonnees_c, coordonnees_b))
+    norme_a = math.sqrt(sum(value ** 2 for value in vecteur_a))
+    norme_c = math.sqrt(sum(value ** 2 for value in vecteur_c))
+    if norme_a == 0 or norme_c == 0:
+        return 0.0
+    produit = sum(a * c for a, c in zip(vecteur_a, vecteur_c))
+    cosinus = max(-1.0, min(1.0, produit / (norme_a * norme_c)))
+    return math.degrees(math.acos(cosinus))
+
+
+def classer_geste_landmarks(mains, ratio_image):
+    if len(mains) == 2:
+        main_a, main_b = mains
+        taille_paume = _distance_points(main_a[0], main_a[9], ratio_image)
+        if (
+            _distance_points(main_a[8], main_b[8], ratio_image) < 0.6 * taille_paume
+            and _distance_points(main_a[4], main_b[4], ratio_image) < 0.6 * taille_paume
+        ):
+            return "coeur", 0.8
+
+        gestes = [
+            classer_geste_landmarks([main], ratio_image)
+            for main in mains
+        ]
+        if all(geste and geste[0] == "pouce" for geste in gestes):
+            return "deux_pouces", 0.85
+        return None
+
+    if len(mains) != 1:
+        return None
+
+    main = mains[0]
+    largeur_paume = _distance_points(main[5], main[17], ratio_image)
+    if largeur_paume == 0:
+        return None
+
+    points_paume = [
+        _coordonnees_point(main[index], ratio_image)
+        for index in (0, 5, 9, 13, 17)
+    ]
+    centre_paume = tuple(
+        sum(point[axe] for point in points_paume) / len(points_paume)
+        for axe in range(3)
+    )
+    coordonnees_pouce = _coordonnees_point(main[4], ratio_image)
+    distance_pouce = math.sqrt(sum(
+        (coordonnees_pouce[axe] - centre_paume[axe]) ** 2
+        for axe in range(3)
+    ))
+    pouce_etendu = distance_pouce / largeur_paume > 1.2
+
+    doigts_etendus = [
+        _angle_points(main[mcp], main[pip], main[dip], ratio_image) > 150
+        for mcp, pip, dip in (
+            (5, 6, 7),
+            (9, 10, 11),
+            (13, 14, 15),
+            (17, 18, 19),
+        )
+    ]
+    index, majeur, annulaire, auriculaire = doigts_etendus
+
+    if pouce_etendu and all(doigts_etendus):
+        return "main_ouverte", 0.85
+    if index and auriculaire and not majeur and not annulaire:
+        return "corne", 0.8
+    if pouce_etendu and auriculaire and not index and not majeur and not annulaire:
+        return "appel", 0.85
+    if (
+        not index
+        and majeur
+        and annulaire
+        and auriculaire
+        and _distance_points(main[4], main[8], ratio_image) / largeur_paume < 0.6
+    ):
+        return "ok", 0.9
+    if index and majeur and not annulaire and not auriculaire:
+        return "v", 0.85
+    if index and not majeur and not annulaire and not auriculaire:
+        return "un_doigt", 0.8
+    if (
+        pouce_etendu
+        and not any(doigts_etendus)
+        and _angle_points(main[2], main[3], main[4], ratio_image) > 145
+    ):
+        axe_paume = tuple(
+            a - b
+            for a, b in zip(
+                _coordonnees_point(main[9], ratio_image),
+                _coordonnees_point(main[0], ratio_image)
+            )
+        )
+        axe_pouce = tuple(
+            a - b
+            for a, b in zip(
+                _coordonnees_point(main[4], ratio_image),
+                _coordonnees_point(main[2], ratio_image)
+            )
+        )
+        norme_axes = math.sqrt(
+            sum(value ** 2 for value in axe_paume)
+            * sum(value ** 2 for value in axe_pouce)
+        )
+        alignement_pouce = (
+            sum(a * b for a, b in zip(axe_paume, axe_pouce)) / norme_axes
+            if norme_axes
+            else 1.0
+        )
+        if alignement_pouce < 0.75:
+            return "pouce", 0.8
+    if not pouce_etendu and not any(doigts_etendus):
+        return "poing", 0.8
+
+    return None
 
 
 BG = ("#F3F5FC", "#090D1B")
@@ -427,7 +562,7 @@ class HandVisionApp(ctk.CTk):
         label(
             hero,
             "HandVision AI transforme les gestes de la main en "
-            "commandes simples grâce à un CNN.",
+            "commandes simples grâce à MediaPipe et au CNN.",
             13,
             SOFT,
             wraplength=600,
@@ -495,8 +630,8 @@ class HandVisionApp(ctk.CTk):
         label(
             info,
             "MediaPipe détecte la présence de la main et ses points "
-            "caractéristiques. OpenCV prépare ensuite l'image, puis "
-            "notre réseau de neurones convolutif (CNN) reconnaît le geste. "
+            "caractéristiques. Les poses nettes sont reconnues à partir "
+            "de la géométrie des doigts ; le CNN complète les cas ambigus. "
             "Un seuil de confiance et un lissage stabilisent la prédiction.",
             12,
             MUTED,
@@ -981,7 +1116,7 @@ class HandVisionApp(ctk.CTk):
         )
 
         if not resultat.hand_landmarks:
-            return None
+            return None, []
 
         connexions = (
             mp_vision.HandLandmarksConnections.HAND_CONNECTIONS
@@ -1050,7 +1185,7 @@ class HandVisionApp(ctk.CTk):
                     cv2.LINE_AA
                 )
 
-        return meilleure_zone
+        return meilleure_zone, resultat.hand_landmarks
 
     # ========================================================
     # PRÉDICTION CNN
@@ -1278,12 +1413,13 @@ class HandVisionApp(ctk.CTk):
         # --------------------------------------------
 
         zone_main = None
+        mains_detectees = []
 
         if self.detecteur_main is not None:
 
             try:
 
-                zone_main = self.dessiner_points_main(frame)
+                zone_main, mains_detectees = self.dessiner_points_main(frame)
 
             except Exception as erreur:
 
@@ -1305,7 +1441,7 @@ class HandVisionApp(ctk.CTk):
                 )
 
         # --------------------------------------------
-        # 2. CNN : même cadrage que les images d'entraînement
+        # 2. REPÉRAGE DU GESTE, puis CNN si la pose est ambiguë
         # --------------------------------------------
 
         if (
@@ -1323,7 +1459,16 @@ class HandVisionApp(ctk.CTk):
                     x_original:x_original + cote_original
                 ]
 
-                classe, confiance = self.predire(zone)
+                prediction_geometrique = classer_geste_landmarks(
+                    mains_detectees,
+                    hauteur / largeur
+                )
+                if prediction_geometrique is None:
+                    classe, confiance = self.predire(zone)
+                    methode = "CNN"
+                else:
+                    classe, confiance = prediction_geometrique
+                    methode = "MediaPipe"
 
                 self.traiter_prediction(
                     classe,
@@ -1335,13 +1480,14 @@ class HandVisionApp(ctk.CTk):
                     print(
                         f"Prédiction : {classe} "
                         f"({confiance:.1%}) | "
+                        f"Méthode : {methode} | "
                         f"Main détectée : {zone_main is not None}"
                     )
 
             except Exception as erreur:
 
                 print(
-                    "Erreur de prédiction CNN :",
+                    "Erreur de classification :",
                     erreur
                 )
 
