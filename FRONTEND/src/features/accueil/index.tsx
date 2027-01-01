@@ -4,7 +4,7 @@ import { ArrowUpRight, Download, MoveUpRight, Sparkles } from 'lucide-react'
 import photoGroupe from '@/assets/groupe-17.webp'
 import { Cadre } from '@/components/vitrine/cadre'
 import { Main3D } from '@/components/vitrine/main-3d'
-import { ARCHIVES } from '@/components/vitrine/marque'
+import { ARCHIVES, RAPPORT } from '@/components/vitrine/marque'
 import { Paillettes } from '@/components/vitrine/paillettes'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/vitrine/ui/accordion'
 import { Button } from '@/components/vitrine/ui/button'
@@ -52,9 +52,14 @@ export default function Accueil() {
               <br />
               et un réseau de neurones convolutif.
             </p>
-            <Button render={<Link to='/test' />} nativeButton={false}>
-              Tester le modèle <ArrowUpRight size={19} />
-            </Button>
+            <div className='actions'>
+              <Button render={<Link to='/test' />} nativeButton={false}>
+                Tester le modèle <ArrowUpRight size={19} />
+              </Button>
+              <Button variant='outline' render={<a href={RAPPORT} download />} nativeButton={false}>
+                Rapport PDF <Download size={18} />
+              </Button>
+            </div>
           </div>
         </div>
         <div className='hero-photo' data-scroll data-reveal>

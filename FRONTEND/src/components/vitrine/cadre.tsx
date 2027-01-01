@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Menu } from 'lucide-react'
 import { useMouvement } from './contexte'
-import { DEPOT, MENU } from './marque'
+import { DEPOT, MENU, RAPPORT } from './marque'
 import { Mouvement } from './mouvement'
 import { Button } from './ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from './ui/sheet'
@@ -81,6 +81,9 @@ function Pied() {
           <Link to='/documentation' hash='telecharger'>
             Jeu de données
           </Link>
+          <a href={RAPPORT} download>
+            Rapport (PDF)
+          </a>
           <a href={`${DEPOT}/tree/lionel`} target='_blank' rel='noopener'>
             Code source
           </a>

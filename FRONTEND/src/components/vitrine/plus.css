@@ -49,6 +49,9 @@ html:has(.vitrine) { scroll-behavior: smooth; scroll-padding-top: 24px; backgrou
   .gestes-choix .ui-radio[data-checked] { background: var(--selection); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .config-copy fieldset + fieldset { margin-top: 26px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-bottom-copy .actions { margin-top: 30px; }
+  .hero-bottom-copy .actions .button { padding: 17px 22px; gap: 16px; }
+  .doc-tete .actions { margin-top: 30px; }
   .button-outline { border-color: var(--ink); }
   .final-title em { color: #7ddcd0; }
   .footer-logo img { width: 0.8em; height: 0.8em; }

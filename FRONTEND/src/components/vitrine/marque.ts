@@ -5,6 +5,7 @@ export const ARCHIVES = {
   photos: '/donnees/handvision-photos.zip',
   squelettes: '/donnees/handvision-squelettes.zip',
 }
+export const RAPPORT = '/rapport/Rapport_HandVision_AI_Groupe_17.pdf'
 export const MENU = [
   { nom: 'Les gestes', hash: 'gestes' },
   { nom: 'La méthode', hash: 'methode' },

@@ -6,7 +6,7 @@ import entrainement from '@depot/ENGINE/kaggle_entrainement/entrainement.py?raw'
 import entrainementSquelette from '@depot/ENGINE/kaggle_entrainement/entrainement_squelette.py?raw'
 import squelette from '@depot/shared/handvision_commun/squelette.py?raw'
 import { Cadre } from '@/components/vitrine/cadre'
-import { ARCHIVES, CODE, DEPOT } from '@/components/vitrine/marque'
+import { ARCHIVES, CODE, DEPOT, RAPPORT } from '@/components/vitrine/marque'
 import resultats from '@/components/vitrine/resultats.json'
 import { Button } from '@/components/vitrine/ui/button'
 import { Code } from './code'
@@ -132,6 +132,11 @@ export default function Documentation() {
             Cette page explique la méthode, montre les parties du code à lire en premier et donne accès aux données. Les
             extraits viennent directement des fichiers du dépôt.
           </p>
+          <div className='actions'>
+            <Button render={<a href={RAPPORT} download />} nativeButton={false}>
+              Télécharger le rapport (PDF, 16 pages) <Download size={18} />
+            </Button>
+          </div>
           <div className='chiffres'>
             <div>
               <strong>{p1(resultats.moyenne)}</strong>
