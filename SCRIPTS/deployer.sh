@@ -3,11 +3,12 @@
 # Les identifiants du serveur restent ainsi sur ce PC, sans passer par GitHub.
 #   ./SCRIPTS/deployer.sh            backend puis frontend
 #   ./SCRIPTS/deployer.sh backend    (ou frontend)
+#   ./SCRIPTS/deployer.sh donnees    archives publiques du jeu de données
 set -euo pipefail
 
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
 CIBLE="${1:-tout}"
-case "$CIBLE" in tout|backend|frontend) ;; *) sed -n 2,6p "$0"; exit 1 ;; esac
+case "$CIBLE" in tout|backend|frontend|donnees) ;; *) sed -n 2,7p "$0"; exit 1 ;; esac
 ENV_FILE="$RACINE/.env.prod"
 [ -f "$ENV_FILE" ] || { echo "ERREUR : $ENV_FILE introuvable (modèle : .env.prod.example)" >&2; exit 1; }
 
@@ -22,6 +23,10 @@ trap 'rm -f "$CLE"' EXIT
 awk '/^SSH_SERVEUR=/{sub(/^SSH_SERVEUR=/, ""); print; f=1; next} f{print}' "$ENV_FILE" > "$CLE"
 grep -q 'PRIVATE KEY' "$CLE" || { echo "ERREUR : SSH_SERVEUR absente de .env.prod" >&2; exit 1; }
 
+if [ "$CIBLE" = donnees ]; then
+  "$RACINE/SCRIPTS/FRONTEND/envoyer_dataset.sh" "$CLE"
+  exit
+fi
 if [ "$CIBLE" != frontend ]; then
   B="$RACINE/SCRIPTS/BACKEND"
   "$B/build_push_docker_img.sh"

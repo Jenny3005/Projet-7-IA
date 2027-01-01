@@ -7,6 +7,10 @@ on:
     branches: [lionel]
     paths:
       - 'FRONTEND/**'
+      # Fichiers affichés par la page Documentation
+      - 'shared/**'
+      - 'BACKEND/app/reconnaissance.py'
+      - 'ENGINE/kaggle_entrainement/*.py'
       - 'NGINX/FRONTEND/handvision-ia-projet.totonlionel.com.conf'
       - 'SCRIPTS/FRONTEND/**'
       - '.github/workflows/frontend-ci.yml'

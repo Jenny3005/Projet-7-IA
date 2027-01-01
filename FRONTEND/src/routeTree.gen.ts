@@ -9,21 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as TableauRouteRouteImport } from './routes/_tableau/route'
+import { Route as DocumentationRouteImport } from './routes/documentation'
 import { Route as errors401RouteImport } from './routes/(errors)/401'
 import { Route as errors403RouteImport } from './routes/(errors)/403'
 import { Route as errors404RouteImport } from './routes/(errors)/404'
 import { Route as errors500RouteImport } from './routes/(errors)/500'
 import { Route as errors503RouteImport } from './routes/(errors)/503'
-import { Route as TableauIndexRouteImport } from './routes/_tableau/index'
 import { Route as TableauCollecteRouteImport } from './routes/_tableau/collecte'
 import { Route as TableauGestesRouteImport } from './routes/_tableau/gestes'
 import { Route as TableauModeleRouteImport } from './routes/_tableau/modele'
 import { Route as TableauParametresRouteImport } from './routes/_tableau/parametres'
 import { Route as TableauPhotoRouteImport } from './routes/_tableau/photo'
+import { Route as TableauTestRouteImport } from './routes/_tableau/test'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TableauRouteRoute = TableauRouteRouteImport.update({
   id: '/_tableau',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentationRoute = DocumentationRouteImport.update({
+  id: '/documentation',
+  path: '/documentation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const errors401Route = errors401RouteImport.update({
@@ -51,11 +63,6 @@ const errors503Route = errors503RouteImport.update({
   path: '/503',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TableauIndexRoute = TableauIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TableauRouteRoute,
-} as any)
 const TableauCollecteRoute = TableauCollecteRouteImport.update({
   id: '/collecte',
   path: '/collecte',
@@ -81,9 +88,15 @@ const TableauPhotoRoute = TableauPhotoRouteImport.update({
   path: '/photo',
   getParentRoute: () => TableauRouteRoute,
 } as any)
+const TableauTestRoute = TableauTestRouteImport.update({
+  id: '/test',
+  path: '/test',
+  getParentRoute: () => TableauRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof TableauIndexRoute
+  '/': typeof IndexRoute
+  '/documentation': typeof DocumentationRoute
   '/401': typeof errors401Route
   '/403': typeof errors403Route
   '/404': typeof errors404Route
@@ -94,8 +107,11 @@ export interface FileRoutesByFullPath {
   '/modele': typeof TableauModeleRoute
   '/parametres': typeof TableauParametresRoute
   '/photo': typeof TableauPhotoRoute
+  '/test': typeof TableauTestRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/documentation': typeof DocumentationRoute
   '/401': typeof errors401Route
   '/403': typeof errors403Route
   '/404': typeof errors404Route
@@ -106,11 +122,13 @@ export interface FileRoutesByTo {
   '/modele': typeof TableauModeleRoute
   '/parametres': typeof TableauParametresRoute
   '/photo': typeof TableauPhotoRoute
-  '/': typeof TableauIndexRoute
+  '/test': typeof TableauTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_tableau': typeof TableauRouteRouteWithChildren
+  '/documentation': typeof DocumentationRoute
   '/(errors)/401': typeof errors401Route
   '/(errors)/403': typeof errors403Route
   '/(errors)/404': typeof errors404Route
@@ -121,12 +139,13 @@ export interface FileRoutesById {
   '/_tableau/modele': typeof TableauModeleRoute
   '/_tableau/parametres': typeof TableauParametresRoute
   '/_tableau/photo': typeof TableauPhotoRoute
-  '/_tableau/': typeof TableauIndexRoute
+  '/_tableau/test': typeof TableauTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/documentation'
     | '/401'
     | '/403'
     | '/404'
@@ -137,8 +156,11 @@ export interface FileRouteTypes {
     | '/modele'
     | '/parametres'
     | '/photo'
+    | '/test'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/documentation'
     | '/401'
     | '/403'
     | '/404'
@@ -149,10 +171,12 @@ export interface FileRouteTypes {
     | '/modele'
     | '/parametres'
     | '/photo'
-    | '/'
+    | '/test'
   id:
     | '__root__'
+    | '/'
     | '/_tableau'
+    | '/documentation'
     | '/(errors)/401'
     | '/(errors)/403'
     | '/(errors)/404'
@@ -163,11 +187,13 @@ export interface FileRouteTypes {
     | '/_tableau/modele'
     | '/_tableau/parametres'
     | '/_tableau/photo'
-    | '/_tableau/'
+    | '/_tableau/test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   TableauRouteRoute: typeof TableauRouteRouteWithChildren
+  DocumentationRoute: typeof DocumentationRoute
   errors401Route: typeof errors401Route
   errors403Route: typeof errors403Route
   errors404Route: typeof errors404Route
@@ -177,11 +203,25 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_tableau': {
       id: '/_tableau'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof TableauRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentation': {
+      id: '/documentation'
+      path: '/documentation'
+      fullPath: '/documentation'
+      preLoaderRoute: typeof DocumentationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(errors)/401': {
@@ -219,13 +259,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof errors503RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_tableau/': {
-      id: '/_tableau/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof TableauIndexRouteImport
-      parentRoute: typeof TableauRouteRoute
-    }
     '/_tableau/collecte': {
       id: '/_tableau/collecte'
       path: '/collecte'
@@ -261,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TableauPhotoRouteImport
       parentRoute: typeof TableauRouteRoute
     }
+    '/_tableau/test': {
+      id: '/_tableau/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TableauTestRouteImport
+      parentRoute: typeof TableauRouteRoute
+    }
   }
 }
 
@@ -270,7 +310,7 @@ interface TableauRouteRouteChildren {
   TableauModeleRoute: typeof TableauModeleRoute
   TableauParametresRoute: typeof TableauParametresRoute
   TableauPhotoRoute: typeof TableauPhotoRoute
-  TableauIndexRoute: typeof TableauIndexRoute
+  TableauTestRoute: typeof TableauTestRoute
 }
 
 const TableauRouteRouteChildren: TableauRouteRouteChildren = {
@@ -279,7 +319,7 @@ const TableauRouteRouteChildren: TableauRouteRouteChildren = {
   TableauModeleRoute: TableauModeleRoute,
   TableauParametresRoute: TableauParametresRoute,
   TableauPhotoRoute: TableauPhotoRoute,
-  TableauIndexRoute: TableauIndexRoute,
+  TableauTestRoute: TableauTestRoute,
 }
 
 const TableauRouteRouteWithChildren = TableauRouteRoute._addFileChildren(
@@ -287,7 +327,9 @@ const TableauRouteRouteWithChildren = TableauRouteRoute._addFileChildren(
 )
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   TableauRouteRoute: TableauRouteRouteWithChildren,
+  DocumentationRoute: DocumentationRoute,
   errors401Route: errors401Route,
   errors403Route: errors403Route,
   errors404Route: errors404Route,

@@ -24,6 +24,8 @@ Connexion au serveur pour les vérifications : `ssh lionel_admin_serveur` (alias
 
 - **Dépôt public**, qui appartient à une autre membre du groupe. Aucun secret ni **aucune photo**
   (visages des membres) dans Git. Le dataset et les notebooks Kaggle restent **privés**.
+  Seule exception : la photo du groupe de la page d'accueil. La version **publique** de la base (sans GPS, visages
+  floutés, prénoms remplacés) se fabrique avec `ENGINE/dataset_public/` ; ne jamais publier les originaux.
 - Ne jamais afficher ni committer les valeurs de `.env.prod`, ni celles des clés Kaggle et Hugging Face
   (`~/.kaggle`, `~/.cache/huggingface`). Seuls les noms de variables peuvent être cités.
 - Ne jamais committer, pousser ou déployer sans demande explicite. Ne jamais pousser sur `main`.

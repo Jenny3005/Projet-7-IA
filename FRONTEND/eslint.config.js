@@ -29,6 +29,8 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       'no-console': 'error',
+      // Espaces insécables voulues dans les textes français.
+      'no-irregular-whitespace': ['error', { skipJSXText: true, skipTemplates: true }],
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
