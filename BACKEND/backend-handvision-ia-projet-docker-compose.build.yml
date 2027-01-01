@@ -1,0 +1,10 @@
+# Build de l'image du BACKEND (utilisé par SCRIPTS/BACKEND/build_push_docker_img.sh).
+# Compose de production : SCRIPTS/BACKEND/backend-handvision-ia-projet-docker-compose.prod.yml
+name: backend-handvision-ia-projet
+
+services:
+  backend-handvision-ia-projet-api:
+    build:
+      context: ..
+      dockerfile: BACKEND/Dockerfile
+    image: backend-handvision-ia-projet:latest

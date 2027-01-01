@@ -26,8 +26,19 @@ venv/
 # Divers
 .DS_Store
 # Kaggle
-kaggle_entrainement/build/
-kaggle_entrainement/resultats/
-.env
+ENGINE/kaggle_entrainement/build/
+ENGINE/kaggle_entrainement/resultats/
 kaggle.json
 access_token
+
+# Secrets : ne jamais les versionner (dépôt public)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+key.pem
+
+# Tests et build de la démo
+.pytest_cache/
+node_modules/
+dist/

@@ -1,0 +1,13 @@
+[
+  {"id": "appel", "emoji": "🤙", "nom": "Appel", "action": "Passer un appel"},
+  {"id": "aucun_geste", "emoji": "—", "nom": "Aucun geste", "action": "Ne rien faire"},
+  {"id": "coeur", "emoji": "🫶", "nom": "Cœur", "action": "Exprimer son affection"},
+  {"id": "corne", "emoji": "🤘", "nom": "Corne", "action": "Geste des cornes"},
+  {"id": "deux_pouces", "emoji": "👍👍", "nom": "Deux pouces", "action": "Valider fortement"},
+  {"id": "main_ouverte", "emoji": "✋", "nom": "Main ouverte", "action": "Arrêter ou saluer"},
+  {"id": "ok", "emoji": "👌", "nom": "OK", "action": "Confirmer"},
+  {"id": "poing", "emoji": "✊", "nom": "Poing", "action": "Fermer la main"},
+  {"id": "pouce", "emoji": "👍", "nom": "Pouce levé", "action": "Approuver"},
+  {"id": "un_doigt", "emoji": "☝️", "nom": "Un doigt", "action": "Pointer"},
+  {"id": "v", "emoji": "✌️", "nom": "V", "action": "Faire le signe V"}
+]

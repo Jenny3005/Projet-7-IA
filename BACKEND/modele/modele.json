@@ -1,0 +1,19 @@
+{
+  "nom": "cnn_v3",
+  "recadrage": "centre",
+  "precision": 0.5478,
+  "protocole": "230 images de test ; les mêmes personnes peuvent être dans l'entraînement",
+  "classes": [
+    "appel",
+    "aucun_geste",
+    "coeur",
+    "corne",
+    "deux_pouces",
+    "main_ouverte",
+    "ok",
+    "poing",
+    "pouce",
+    "un_doigt",
+    "v"
+  ]
+}

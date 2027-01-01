@@ -1,0 +1,22 @@
+# Compose de PRODUCTION du BACKEND, copié sur le serveur et lancé par
+# SCRIPTS/BACKEND/pull_docker_img_executor.sh, qui exporte DOCKERHUB_USERNAME et CORS_ORIGINS.
+# 127.0.0.1:8710 : joignable seulement par nginx (https://backend-handvision-ia-projet.totonlionel.com).
+name: backend-handvision-ia-projet
+
+services:
+  backend-handvision-ia-projet-api:
+    container_name: backend-handvision-ia-projet-api
+    image: ${DOCKERHUB_USERNAME:?DOCKERHUB_USERNAME non définie}/backend-handvision-ia-projet:latest
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS non définie}
+    ports:
+      - "127.0.0.1:8710:8710"
+    # Serveur partagé (2 cœurs, 8 Go) : la démo ne doit pas gêner les autres sites.
+    cpus: 1.0
+    mem_limit: 1g
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: always

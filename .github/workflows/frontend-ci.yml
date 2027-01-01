@@ -1,0 +1,87 @@
+# Déploiement de la démo web (FRONTEND/, Vite) sur le serveur, à chaque push sur la branche lionel qui la concerne.
+# Le déploiement reste éteint tant que la variable de dépôt DEPLOIEMENT_ACTIF ne vaut pas « oui ».
+name: Deploy handvision-ia-projet.totonlionel.com (frontend) to VPS
+
+on:
+  push:
+    branches: [lionel]
+    paths:
+      - 'FRONTEND/**'
+      - 'NGINX/FRONTEND/handvision-ia-projet.totonlionel.com.conf'
+      - 'SCRIPTS/FRONTEND/**'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: FRONTEND } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 11 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm, cache-dependency-path: FRONTEND/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+
+  deploy:
+    needs: build
+    if: vars.DEPLOIEMENT_ACTIF == 'oui'
+    runs-on: ubuntu-latest
+    env:
+      USER_SERVEUR: ${{ secrets.USER_SERVEUR }}
+      IP_SERVEUR: ${{ secrets.IP_SERVEUR }}
+      CERTBOT_EMAIL: ${{ secrets.CERTBOT_EMAIL }}
+      # URL du BACKEND figée dans le bundle (sans /api). Pas un secret.
+      VITE_API_URL: https://backend-handvision-ia-projet.totonlionel.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with: { version: 11 }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: FRONTEND/pnpm-lock.yaml
+
+      - name: Écrire la clé SSH
+        env:
+          SSH_SERVEUR: ${{ secrets.SSH_SERVEUR }}
+        run: |
+          install -m 600 /dev/null key.pem
+          printf '%s\n' "$SSH_SERVEUR" > key.pem
+
+      - name: Rendre les scripts exécutables
+        run: chmod +x SCRIPTS/FRONTEND/*.sh
+
+      - name: Build et upload (rsync)
+        run: ./SCRIPTS/FRONTEND/build.sh key.pem
+
+      # SSL avant nginx : le vhost référence déjà le certificat dans son bloc HTTPS.
+      - name: Configuration SSL
+        run: ./SCRIPTS/FRONTEND/configure_ssl.sh key.pem
+
+      - name: Configuration nginx
+        run: ./SCRIPTS/FRONTEND/deploy_config.sh key.pem
+
+      - name: Reload nginx
+        run: ./SCRIPTS/FRONTEND/reload_nginx.sh key.pem
+
+      - name: Vérification publique
+        run: curl -fsS -o /dev/null -w 'démo -> HTTP %{http_code}\n' https://handvision-ia-projet.totonlionel.com/
+
+      - name: Nettoyage
+        if: always()
+        run: rm -f key.pem

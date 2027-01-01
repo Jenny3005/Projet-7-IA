@@ -23,7 +23,7 @@ case "$MODE" in
   *) sed -n 2,6p "$0"; exit 1 ;;
 esac
 B="$ICI/build/$NOM"; mkdir -p "$B"
-cat "$ICI/../P4_pretraitement/recadrage.py" "$ICI/entrainement.py" \
+cat "$ICI/../../shared/handvision_commun/recadrage.py" "$ICI/entrainement.py" \
   | sed "s/^ESSAI = False/ESSAI = $ESSAI/" > "$B/$NOM.py"
 cat > "$B/kernel-metadata.json" <<J
 {"id":"$COMPTE/$NOM","title":"$NOM","code_file":"$NOM.py","language":"python","kernel_type":"script",

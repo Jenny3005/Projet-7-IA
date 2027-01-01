@@ -1,6 +1,6 @@
 """Étapes 1 à 3 : nettoyage, test séparé par personne, entraînement du CNN.
 
-Exécuté sur Kaggle : envoyer.sh place P4_pretraitement/recadrage.py avant ce
+Exécuté sur Kaggle : envoyer.sh place shared/handvision_commun/recadrage.py avant ce
 fichier, d'où l'absence d'import pour boite_mains, boite_centrale et decouper.
 """
 import hashlib
