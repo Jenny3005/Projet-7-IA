@@ -39,7 +39,7 @@ Adapter `resultats_cnn` si le dossier est placé sous `Resultats/`.
 
 ## Prétraitement et précautions
 
-Le code P5 fourni prépare les images en RGB, les recadre au format carré et les redimensionne en 128 × 128. Le CNN comporte une couche interne `Rescaling(1/255)`. Le script transmet donc au modèle les pixels RGB en float32 dans l'intervalle 0–255. Il ne faut pas appliquer une deuxième normalisation.
+Le code P5 fourni prépare les images en RGB, les recadre au format carré et les redimensionne en 128 × 128. Le CNN n'a pas de couche `Rescaling` : le script divise donc les pixels par 255 avant la prédiction. Les fichiers de `resultats_cnn_v3` (9,13 %) ont été produits sans cette division : ils sont faux et doivent être régénérés.
 
 Avant de comparer les résultats au rapport d'entraînement, vérifier que la base de test utilisée est exactement la même version et le même ensemble d'images. Le script imprime le nombre d'images réellement trouvées.
 

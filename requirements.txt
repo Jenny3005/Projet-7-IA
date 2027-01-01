@@ -5,3 +5,5 @@ numpy
 matplotlib
 pillow
 pyautogui
+mediapipe
+customtkinter

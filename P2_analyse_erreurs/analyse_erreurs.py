@@ -181,7 +181,7 @@ def save_gradcam(model, images, y_true, y_pred, probabilities, classes, out_dir,
         ax.axis("off")
 
     for ax, idx in zip(axes.flat, chosen):
-        tensor = tf.convert_to_tensor(images[idx:idx + 1], dtype=tf.float32)
+        tensor = tf.convert_to_tensor(images[idx:idx + 1] / 255.0, dtype=tf.float32)
         with tf.GradientTape() as tape:
             conv_out, predictions = grad_model(tensor, training=False)
             score = predictions[:, int(y_pred[idx])]
@@ -233,9 +233,9 @@ def main():
     images, y_true, paths = load_test_set(args.test, classes)
     print(f"Images chargées : {len(images)}")
 
-    # Le modèle CNN de P5 inclut sa propre couche Rescaling(1/255).
-    # On lui transmet donc des pixels RGB flottants compris entre 0 et 255.
-    probabilities = model.predict(images, batch_size=32, verbose=1)
+    # cnn_v3 n'a pas de couche Rescaling : il attend des pixels entre 0 et 1,
+    # comme dans P4_pretraitement. « images » reste en 0-255 pour l'affichage.
+    probabilities = model.predict(images / 255.0, batch_size=32, verbose=1)
     y_pred = np.argmax(probabilities, axis=1)
 
     accuracy = accuracy_score(y_true, y_pred)

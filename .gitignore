@@ -25,3 +25,9 @@ venv/
 
 # Divers
 .DS_Store
+# Kaggle
+kaggle_entrainement/build/
+kaggle_entrainement/resultats/
+.env
+kaggle.json
+access_token
