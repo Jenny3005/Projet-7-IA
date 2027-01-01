@@ -7,7 +7,7 @@ export interface Geste {
 
 export interface FicheModele {
   nom: string
-  recadrage: 'centre' | 'main'
+  recadrage: 'centre' | 'main' | 'squelette'
   precision: number
   protocole: string
   classes: string[]

@@ -2,12 +2,15 @@
 
 - `entrainement.py` : nettoyage, recadrage sur la main, séparation par personne, entraînement.
 - `../../shared/handvision_commun/recadrage.py` : recadrage commun à l’entraînement et au BACKEND.
+- `entrainement_squelette.py` : CNN sur le squelette dessiné par `../../shared/handvision_commun/squelette.py`.
+- `reduire.py` : réduit les photos avant l'envoi.
 - `envoyer.sh` : envoi sur Kaggle, toujours en privé.
 
 ```bash
 ./envoyer.sh essai              # teste le code avec de fausses images
 ./envoyer.sh donnees DOSSIER    # DOSSIER contient les zips d'Images_brutes
-./envoyer.sh entrainer          # entraînement réel
+./envoyer.sh entrainer          # CNN sur photos (1er essai : 12 % sur des personnes jamais vues)
+./envoyer.sh squelette          # CNN sur le squelette de la main
 kaggle kernels output lioneltoton/handvision-cnn -p resultats
 ```
 

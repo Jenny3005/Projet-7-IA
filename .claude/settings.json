@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env.prod)",
+      "Read(./BACKEND/.env)",
+      "Read(./**/kaggle.json)",
+      "Read(./key.pem)"
+    ]
+  }
+}

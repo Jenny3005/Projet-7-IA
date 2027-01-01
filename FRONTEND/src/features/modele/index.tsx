@@ -7,6 +7,7 @@ import { Page } from '@/components/vision/page'
 const RECADRAGES = {
   centre: "Carré au centre de l'image",
   main: 'Carré autour de la main, trouvée par MediaPipe',
+  squelette: 'Squelette de la main (21 points de MediaPipe) dessiné sur fond noir',
 }
 
 export default function Modele() {

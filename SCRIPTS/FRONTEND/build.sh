@@ -19,7 +19,7 @@ REMOTE_WWW="/var/www/$ALL_FRONTEND_FOLDERS/$DOMAIN"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR/../../FRONTEND"
 
-SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 REMOTE="${USER_SERVEUR}@${IP_SERVEUR}"
 
 echo "Installation des dépendances (pnpm)..."

@@ -3,6 +3,7 @@
 #   ./envoyer.sh essai            fausses images, pour tester le code
 #   ./envoyer.sh donnees DOSSIER  envoie les zips d'Images_brutes (dataset privé)
 #   ./envoyer.sh entrainer        entraînement sur les vraies images
+#   ./envoyer.sh squelette        CNN sur le squelette de la main
 # Les identifiants viennent de ~/.kaggle ; ne jamais les mettre dans ce dépôt.
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
@@ -20,11 +21,18 @@ fi
 case "$MODE" in
   essai)     NOM=handvision-essai; ESSAI=True;  SOURCES='[]' ;;
   entrainer) NOM=handvision-cnn;   ESSAI=False; SOURCES="[\"$DONNEES\"]" ;;
-  *) sed -n 2,6p "$0"; exit 1 ;;
+  squelette) NOM=handvision-squelette; ESSAI=False; SOURCES="[\"$DONNEES\"]" ;;
+  *) sed -n 2,7p "$0"; exit 1 ;;
 esac
 B="$ICI/build/$NOM"; mkdir -p "$B"
-cat "$ICI/../../shared/handvision_commun/recadrage.py" "$ICI/entrainement.py" \
-  | sed "s/^ESSAI = False/ESSAI = $ESSAI/" > "$B/$NOM.py"
+COMMUN="$ICI/../../shared/handvision_commun"
+if [ "$MODE" = squelette ]; then
+  # entrainement.py fournit le nettoyage, les plis et le CNN ; son dernier appel, main(), est retiré.
+  [ "$(tail -n 1 "$ICI/entrainement.py")" = "main()" ] || { echo "entrainement.py doit finir par main()" >&2; exit 1; }
+  { cat "$COMMUN/recadrage.py" "$COMMUN/squelette.py"; sed '$d' "$ICI/entrainement.py"; cat "$ICI/entrainement_squelette.py"; }
+else
+  cat "$COMMUN/recadrage.py" "$ICI/entrainement.py"
+fi | sed "s/^ESSAI = False/ESSAI = $ESSAI/" > "$B/$NOM.py"
 cat > "$B/kernel-metadata.json" <<J
 {"id":"$COMPTE/$NOM","title":"$NOM","code_file":"$NOM.py","language":"python","kernel_type":"script",
  "is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":$SOURCES,

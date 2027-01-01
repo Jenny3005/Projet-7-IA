@@ -76,7 +76,7 @@ export default function Photo() {
                 {geste?.emoji} {geste?.nom ?? vue.prediction.geste}
               </CardTitle>
               {vue.prediction.mains.length === 0 && (
-                <p className='text-muted-foreground text-sm'>Aucune main détectée : réponse peu fiable.</p>
+                <p className='text-muted-foreground text-sm'>Aucune main trouvée : la réponse est « aucun geste » par défaut.</p>
               )}
             </CardHeader>
             <CardContent>

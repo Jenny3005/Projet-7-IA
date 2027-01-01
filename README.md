@@ -9,7 +9,7 @@ plus la classe aucun_geste.
 ## Fonctionnement de la démo web
 
 ```
-Navigateur (webcam) ──image──► BACKEND : MediaPipe trouve la main → recadrage → CNN
+Navigateur (webcam) ──image──► BACKEND : MediaPipe trouve la main → squelette → CNN
         ▲                                         │
         └────────── geste et probabilités ◄───────┘
 ```
@@ -36,7 +36,7 @@ Tests : `cd BACKEND && .venv/bin/pytest`.
 
 ## Mettre en ligne
 
-| | Adresse prévue |
+| | Adresse |
 |---|---|
 | Site | https://handvision-ia-projet.totonlionel.com |
 | API | https://backend-handvision-ia-projet.totonlionel.com/api/health |
@@ -46,12 +46,11 @@ cp .env.prod.example .env.prod && chmod 600 .env.prod    # puis remplir
 ./SCRIPTS/deployer.sh                                    # ou : backend, frontend
 ```
 
-GitHub Actions teste chaque push sur `lionel`, mais ne déploie que si la variable de dépôt
+GitHub Actions teste chaque push sur `lionel`, puis le met en ligne si la variable de dépôt
 `DEPLOIEMENT_ACTIF` vaut `oui` et si les secrets ont été envoyés (`./push_secret_to_github.sh`).
 Attention : tout collaborateur du dépôt peut alors utiliser la clé SSH du serveur dans un workflow.
 
-Au tout premier déploiement, nginx s'arrête quelques secondes pour créer chaque certificat :
-tous les sites du serveur sont coupés pendant ce temps.
+Les certificats sont créés sans arrêter nginx : les autres sites du serveur restent en ligne.
 
 ## Données et modèles
 

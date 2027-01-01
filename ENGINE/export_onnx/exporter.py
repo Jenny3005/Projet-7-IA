@@ -7,7 +7,8 @@ Le fichier ONNX est comparé au modèle d'origine avant d'être accepté.
     python exporter.py cnn_v4.keras --recadrage main --precision 0.80 \\
         --protocole "personnes jamais vues à l'entraînement"
 
---recadrage doit être celui de l'entraînement : « centre » (cnn_v3) ou « main » (cnn_v4).
+--recadrage doit être celui de l'entraînement : « centre » (cnn_v3), « main »
+ou « squelette » (cnn_v4_squelette).
 """
 import os
 
@@ -97,7 +98,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("keras", type=Path)
     p.add_argument("--nom", help="par défaut, le nom du fichier")
-    p.add_argument("--recadrage", choices=["centre", "main"], required=True)
+    p.add_argument("--recadrage", choices=["centre", "main", "squelette"], required=True)
     p.add_argument("--precision", type=float, required=True, help="entre 0 et 1")
     p.add_argument("--protocole", required=True, help="comment la précision a été mesurée")
     p.add_argument("--labels", type=Path,

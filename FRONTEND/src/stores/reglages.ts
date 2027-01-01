@@ -15,7 +15,7 @@ export const useReglages = create<Reglages>()(
   persist(
     (set) => ({
       apiUrl: API_PAR_DEFAUT,
-      seuil: 0.35, // même valeur que l'application de bureau
+      seuil: 0.5, // provisoire : à régler avec des essais réels
       modifier: (r) => set(r),
     }),
     { name: 'handvision-reglages' }

@@ -1,8 +1,8 @@
 {
-  "nom": "cnn_v3",
-  "recadrage": "centre",
-  "precision": 0.5478,
-  "protocole": "230 images de test ; les mêmes personnes peuvent être dans l'entraînement",
+  "nom": "cnn_v4_squelette",
+  "recadrage": "squelette",
+  "precision": 0.69,
+  "protocole": "Personnes jamais vues à l'entraînement (1 636 photos, 9 personnes, 4 groupes), moyenne de 3 essais",
   "classes": [
     "appel",
     "aucun_geste",

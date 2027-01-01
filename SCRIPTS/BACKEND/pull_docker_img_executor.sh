@@ -15,7 +15,7 @@ IMAGE_NAME="backend-handvision-ia-projet"
 COMPOSE_FILE="$IMAGE_NAME-docker-compose.prod.yml"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-SSH_OPTS=(-i "$KEY_FILE" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+SSH_OPTS=(-i "$KEY_FILE" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 REMOTE="$USER_SERVEUR@$IP_SERVEUR"
 # Dérivé de USER_SERVEUR : jamais de /home/<compte> en dur.
 REMOTE_DIR="/home/$USER_SERVEUR/$IMAGE_NAME"

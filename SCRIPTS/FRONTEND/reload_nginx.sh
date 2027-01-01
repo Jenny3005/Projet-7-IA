@@ -6,7 +6,7 @@ KEY="${1:?Usage: reload_nginx.sh <key.pem>}"
 : "${USER_SERVEUR:?}"
 : "${IP_SERVEUR:?}"
 
-SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 REMOTE="${USER_SERVEUR}@${IP_SERVEUR}"
 
 echo "Test de la configuration NGINX..."

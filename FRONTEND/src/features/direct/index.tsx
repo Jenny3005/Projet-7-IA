@@ -79,7 +79,7 @@ export default function Direct() {
             </div>
           )}
           <p className='text-muted-foreground mt-3 text-xs'>
-            Le cadre pointillé est la zone vue par le CNN. Les images sont envoyées au serveur pour le calcul et ne
+            Le CNN reconnaît le geste à partir de la main dans le cadre pointillé. Les images sont envoyées au serveur pour le calcul et ne
             sont pas enregistrées.
           </p>
         </div>

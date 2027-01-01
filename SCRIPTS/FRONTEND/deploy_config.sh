@@ -9,7 +9,7 @@ KEY="${1:?Usage: deploy_config.sh <key.pem>}"
 DOMAIN="handvision-ia-projet.totonlionel.com"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 NGINX_CONF="$SCRIPT_DIR/../../NGINX/FRONTEND/${DOMAIN}.conf"
-SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 REMOTE="${USER_SERVEUR}@${IP_SERVEUR}"
 
 [ -f "$NGINX_CONF" ] || { echo "ERREUR : $NGINX_CONF introuvable" >&2; exit 1; }
