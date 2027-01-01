@@ -4,6 +4,7 @@
 *.png
 *.heic
 !rapport/*.png
+!FRONTEND/public/apercu-*.jpg
 1_Images_brutes/
 2_Base_128/
 # Dataset d'images

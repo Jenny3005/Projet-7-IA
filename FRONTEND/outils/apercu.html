@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Image d'aperçu des liens (WhatsApp, etc.). Capture de 1200 x 630 pixels vers public/apercu-2027.jpg. -->
+<html lang="fr"><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(../src/components/vitrine/fonts/manrope.woff2);font-weight:200 800}
+@font-face{font-family:F;src:url(../src/components/vitrine/fonts/fraunces.woff2);font-weight:100 900;font-style:normal}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#fff;color:#10262b;font-family:M;position:relative;overflow:hidden}
+.g{position:absolute;left:56px;top:48px;width:500px;height:534px;display:flex;flex-direction:column}
+.l{display:flex;align-items:center;gap:12px;font-size:38px;font-weight:800;letter-spacing:-.045em}.l img{width:50px}
+h1{font-size:92px;line-height:1.02;font-weight:500;letter-spacing:-.065em;margin-top:70px}
+em{font-family:F;font-weight:400;font-variation-settings:'SOFT' 60,'WONK' 1;letter-spacing:-.05em}h1 em{color:#0f766e;display:block}
+.g p{font-size:26px;line-height:1.45;margin-top:28px;color:#3c5257}.b{margin-top:auto;font-size:21px;font-weight:650}
+.p{position:absolute;right:0;top:0;width:640px;height:630px;border-radius:150px 0 0 0;overflow:hidden}
+.p img{width:100%;height:100%;object-fit:cover;object-position:46% 20%}.p:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#07181cf0 75%)}
+.v{position:absolute;z-index:2;left:42px;bottom:36px;color:#fff;font-size:22px;font-weight:600}
+.v em{display:block;font-size:82px;line-height:1;margin-top:6px;padding:0 24px 8px 0;background:linear-gradient(100deg,#ffe9a3,#f5c542 45%,#fffdf2 60%,#f5c542);-webkit-background-clip:text;color:transparent}
+svg{position:absolute;inset:0;z-index:3}
+</style><body>
+<div class="g"><div class="l"><img src="../public/main.svg" alt="">HandVision</div><h1>Un geste,<em>reconnu.</em></h1>
+<p>Dix gestes de la main lus en direct par un CNN, avec une webcam.</p><div class="b">Projet 7 d’IA · Groupe 17 · IFRI</div></div>
+<div class="p"><img src="../src/assets/groupe-17.webp" alt=""><div class="v">Le groupe 17 vous souhaite une<em>Heureuse<br>année 2027</em></div></div>
+<svg width="1200" height="630"></svg>
+<script>
+let g=17;const r=(a,b)=>a+(g=g*16807%2147483647)/2147483647*(b-a),s=document.querySelector('svg'),c=['#f5c542','#d99a1c','#ffe9a3','#4fb3a6','#0f766e']
+for(let i=0;i<120;i++){const x=r(470,1200),y=r(0,630),t=r(4,11);if(y>90&&y<270&&x>690)continue
+s.innerHTML+=`<rect x="${x}" y="${y}" width="${t}" height="${t*r(.25,1)}" rx="1" fill="${c[i%5]}" transform="rotate(${r(0,180)} ${x} ${y})"/>`}
+</script></body></html>
